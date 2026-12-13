@@ -21,19 +21,20 @@ Her kart projeyi ve rehberini açar.
 
 | | |
 |---|---|
-| [![Burette — YZ kotan ne kadar kaldı, tek bakışta.](assets/studio/burette-tr.svg)](https://github.com/yigityildiz0/burette/blob/main/README.tr.md)<br>**[Burette](https://github.com/yigityildiz0/burette/blob/main/README.tr.md)** | [![Orkestra — Her işe doğru model, doğru efor.](assets/studio/orkestra-tr.svg)](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md)<br>**[Orkestra](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md)** |
+| [![Kadran — Tüm YZ limitlerin tek kadranda.](assets/studio/kadran-tr.svg)](https://github.com/yigityildiz0/kadran/blob/main/README.tr.md)<br>**[Kadran](https://github.com/yigityildiz0/kadran/blob/main/README.tr.md)** | [![Orkestra — Her işe doğru model, doğru efor.](assets/studio/orkestra-tr.svg)](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md)<br>**[Orkestra](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md)** |
 | [![Claude Usage Band — Limit, tahmin ve bağlam istem kutusunda.](assets/studio/claude-usage-band-tr.svg)](https://github.com/yigityildiz0/claude-usage-band/blob/main/README.tr.md)<br>**[Claude Usage Band](https://github.com/yigityildiz0/claude-usage-band/blob/main/README.tr.md)** | [![Claude Pixel Office — Ajanlarını masalarında çalışırken izle.](assets/studio/claude-pixel-office-tr.svg)](https://github.com/yigityildiz0/claude-pixel-office/blob/main/README.tr.md)<br>**[Claude Pixel Office](https://github.com/yigityildiz0/claude-pixel-office/blob/main/README.tr.md)** |
-| [![Türkçe Usta — Doğal ve TDK kurallarına uygun Türkçe.](assets/studio/turkce-usta-tr.svg)](https://github.com/yigityildiz0/turkce-usta)<br>**[Türkçe Usta](https://github.com/yigityildiz0/turkce-usta)** | [![BetterDiscord Launcher — Tanıdan onarıma daha açık bir yol.](assets/studio/betterdiscord-auto-repair-launcher-tr.svg)](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/blob/main/README.tr.md)<br>**[BetterDiscord Launcher](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/blob/main/README.tr.md)** |
+| [![Yörünge — Sohbetin arkasında güneş, halka ve yengeç.](assets/studio/yorunge-tema-tr.svg)](https://github.com/yigityildiz0/yorunge-tema/blob/main/README.tr.md)<br>**[Yörünge](https://github.com/yigityildiz0/yorunge-tema/blob/main/README.tr.md)** | [![Türkçe Usta — Doğal ve TDK kurallarına uygun Türkçe.](assets/studio/turkce-usta-tr.svg)](https://github.com/yigityildiz0/turkce-usta)<br>**[Türkçe Usta](https://github.com/yigityildiz0/turkce-usta)** |
+| [![BetterDiscord Launcher — Tanıdan onarıma daha açık bir yol.](assets/studio/betterdiscord-auto-repair-launcher-tr.svg)](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/blob/main/README.tr.md)<br>**[BetterDiscord Launcher](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/blob/main/README.tr.md)** |  |
 
 Ayrıca: [iamyigit-site](https://github.com/yigityildiz0/iamyigit-site/blob/main/README.tr.md), iki dilli (Türkçe ve İngilizce) Next.js kişisel site başlangıç projesi; açık/koyu tema ve testlerle.
 
 ## Birlikte nasıl çalışır
 
-Her proje tek başına çalışır. Burette’i de kurarsan diğerleri ondan canlı veri alır: kota bandı ve Orkestra kalan limitleri okur, Pixel Office başka terminallerde çalışan ajanları da masaya oturtur.
+Her proje tek başına çalışır. Kadran’ı da kurarsan diğerleri ondan canlı veri alır: kota bandı ve Orkestra kalan limitleri okur, Pixel Office başka terminallerde çalışan ajanları da masaya oturtur.
 
 ```mermaid
 flowchart LR
-  B["Burette (Cetvel)<br/>yerel kota servisi"] -->|"kalan limitler"| U["Claude Usage Band"]
+  B["Kadran<br/>yerel kota servisi"] -->|"kalan limitler"| U["Claude Usage Band"]
   B -->|"dış ajanlar"| P["Claude Pixel Office"]
   B -->|"canlı kota"| O["Orkestra"]
   O -->|"işi dağıtır"| M["Claude · Codex · Antigravity"]
@@ -45,10 +46,11 @@ flowchart LR
 
 | Proje | Nerede çalışır | Kurulum |
 |---|---|---|
-| **Burette (Cetvel)** | Windows 10/11 | Kurulum dosyasını [Releases](https://github.com/yigityildiz0/burette/releases/latest) sayfasından indir |
+| **Kadran** | Windows 10/11 | Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir |
 | **Orkestra** | Claude Code (+ Codex, Antigravity) | `~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md#kurulum)) |
 | **Claude Usage Band** | Claude Code | `/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band` |
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |
+| **Yörünge** | Claude masaüstü uygulaması (Code sekmesi) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
 | **Türkçe Usta** | Claude Code, Codex, Gemini CLI | [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir |
 | **BetterDiscord Launcher** | Windows 10/11 | [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir |
 

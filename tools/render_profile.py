@@ -39,6 +39,7 @@ ICONS = {
     'web': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M2 11h44M8 7h1M14 7h1M10 18h12v10H10zM28 18h11M28 24h11"/>',
     'build': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M10 12l6 6-6 6M23 24h12"/>',
     'question': '<path d="M2 18h10l5-12 9 26 7-17h12"/>',
+    'orbit': '<circle cx="24" cy="18" r="6"/><ellipse cx="24" cy="18" rx="21" ry="8" transform="rotate(-20 24 18)"/><circle cx="41" cy="11" r="2.2"/>',
     'connect': '<circle cx="22" cy="18" r="8"/><circle cx="3" cy="4" r="3"/><circle cx="43" cy="3" r="3"/><circle cx="43" cy="34" r="3"/><circle cx="3" cy="33" r="3"/><path d="M6 6l10 8M28 13l12-8M28 23l12 9M16 23L6 31"/>',
 }
 
@@ -50,8 +51,8 @@ def icon(kind, x, y, color, scale=1.0, width=2.5):
 
 # repo, title, kicker EN, kicker TR, description EN, description TR, icon, background, accent, has README.tr.md
 PROJECTS = [
-    ('burette', 'Burette', 'WINDOWS APP · RUST', 'WINDOWS UYGULAMASI · RUST',
-     'AI usage limits, measured.', 'YZ kotan ne kadar kaldı, tek bakışta.',
+    ('kadran', 'Kadran', 'WINDOWS APP · RUST', 'WINDOWS UYGULAMASI · RUST',
+     'Every AI limit on one dial.', 'Tüm YZ limitlerin tek kadranda.',
      'gauge', '#FFE8E1', '#A44431', True),
     ('orkestra', 'Orkestra', 'AGENT SKILL', 'AJANLAR İÇİN SKILL',
      'The right model and effort for every task.', 'Her işe doğru model, doğru efor.',
@@ -62,6 +63,9 @@ PROJECTS = [
     ('claude-pixel-office', 'Claude Pixel Office', 'CLAUDE CODE MOD', 'CLAUDE CODE MODU',
      'Watch your agents work at their desks.', 'Ajanlarını masalarında çalışırken izle.',
      'office', '#F0E8FF', '#7547A3', True),
+    ('yorunge-tema', 'Yörünge', 'CLAUDE CODE THEME', 'CLAUDE CODE TEMASI',
+     'A sun, rings and tiny crabs behind your chat.', 'Sohbetin arkasında güneş, halka ve yengeç.',
+     'orbit', '#FFE9F3', '#A8326E', True),
     ('turkce-usta', 'Türkçe Usta', 'AGENT SKILL', 'AJANLAR İÇİN SKILL',
      'Natural Turkish that follows TDK rules.', 'Doğal ve TDK kurallarına uygun Türkçe.',
      'language', '#FFF1CE', '#896015', False),
@@ -153,18 +157,20 @@ def link(p, lang):
 
 INSTALL = {
     'en': [
-        ('Burette', 'Windows 10/11', 'Download the setup file from [Releases](https://github.com/yigityildiz0/burette/releases/latest)'),
+        ('Kadran', 'Windows 10/11', 'Download the setup file from [Releases](https://github.com/yigityildiz0/kadran/releases/latest)'),
         ('Orkestra', 'Claude Code (+ Codex, Antigravity)', 'Clone into `~/.claude/skills/orkestra`, then run `ork.py kur` ([steps](https://github.com/yigityildiz0/orkestra#install))'),
         ('Claude Usage Band', 'Claude Code', '`/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band`'),
         ('Claude Pixel Office', 'Claude Code', '`/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office`'),
+        ('Yörünge', 'Claude desktop app (Code tab)', '`claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema`'),
         ('Türkçe Usta', 'Claude Code, Codex, Gemini CLI', 'Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip)'),
         ('BetterDiscord Launcher', 'Windows 10/11', 'Download from [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest)'),
     ],
     'tr': [
-        ('Burette (Cetvel)', 'Windows 10/11', 'Kurulum dosyasını [Releases](https://github.com/yigityildiz0/burette/releases/latest) sayfasından indir'),
+        ('Kadran', 'Windows 10/11', 'Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir'),
         ('Orkestra', 'Claude Code (+ Codex, Antigravity)', '`~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md#kurulum))'),
         ('Claude Usage Band', 'Claude Code', '`/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band`'),
         ('Claude Pixel Office', 'Claude Code', '`/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office`'),
+        ('Yörünge', 'Claude masaüstü uygulaması (Code sekmesi)', '`claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema`'),
         ('Türkçe Usta', 'Claude Code, Codex, Gemini CLI', '[turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir'),
         ('BetterDiscord Launcher', 'Windows 10/11', '[Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir'),
     ],
@@ -173,7 +179,7 @@ INSTALL = {
 DIAGRAM = {
     'en': '''```mermaid
 flowchart LR
-  B["Burette<br/>local quota service"] -->|"remaining limits"| U["Claude Usage Band"]
+  B["Kadran<br/>local quota service"] -->|"remaining limits"| U["Claude Usage Band"]
   B -->|"outside agents"| P["Claude Pixel Office"]
   B -->|"live quotas"| O["Orkestra"]
   O -->|"routes work to"| M["Claude · Codex · Antigravity"]
@@ -182,7 +188,7 @@ flowchart LR
 ```''',
     'tr': '''```mermaid
 flowchart LR
-  B["Burette (Cetvel)<br/>yerel kota servisi"] -->|"kalan limitler"| U["Claude Usage Band"]
+  B["Kadran<br/>yerel kota servisi"] -->|"kalan limitler"| U["Claude Usage Band"]
   B -->|"dış ajanlar"| P["Claude Pixel Office"]
   B -->|"canlı kota"| O["Orkestra"]
   O -->|"işi dağıtır"| M["Claude · Codex · Antigravity"]
@@ -198,7 +204,7 @@ TEXT = {
         projects='## Projects', projects_note='Each card opens the project and its guide.',
         also='Also here: [iamyigit-site](https://github.com/yigityildiz0/iamyigit-site), a bilingual Next.js personal-site starter (Turkish and English, light and dark themes, tests).',
         fit='## How they fit together',
-        fit_note='Every project works on its own. Install Burette as well and the others get live data from it: the usage band and Orkestra read the remaining limits, and Pixel Office seats agents running in other terminals.',
+        fit_note='Every project works on its own. Install Kadran as well and the others get live data from it: the usage band and Orkestra read the remaining limits, and Pixel Office seats agents running in other terminals.',
         install='## Quick install', cols='| Project | Works with | Install |',
         ai='<summary><strong>Prefer to let your AI install it?</strong></summary>',
         ai_note='Paste this into Claude Code, Codex or Antigravity and replace the project name:',
@@ -214,7 +220,7 @@ TEXT = {
         projects='## Projeler', projects_note='Her kart projeyi ve rehberini açar.',
         also='Ayrıca: [iamyigit-site](https://github.com/yigityildiz0/iamyigit-site/blob/main/README.tr.md), iki dilli (Türkçe ve İngilizce) Next.js kişisel site başlangıç projesi; açık/koyu tema ve testlerle.',
         fit='## Birlikte nasıl çalışır',
-        fit_note='Her proje tek başına çalışır. Burette’i de kurarsan diğerleri ondan canlı veri alır: kota bandı ve Orkestra kalan limitleri okur, Pixel Office başka terminallerde çalışan ajanları da masaya oturtur.',
+        fit_note='Her proje tek başına çalışır. Kadran’ı da kurarsan diğerleri ondan canlı veri alır: kota bandı ve Orkestra kalan limitleri okur, Pixel Office başka terminallerde çalışan ajanları da masaya oturtur.',
         install='## Kurulum', cols='| Proje | Nerede çalışır | Kurulum |',
         ai='<summary><strong>Kurulumu yapay zekâna mı bırakmak istersin?</strong></summary>',
         ai_note='Bunu Claude Code, Codex ya da Antigravity’ye yapıştır, proje adını değiştir:',
@@ -247,6 +253,7 @@ def readme(lang):
         put(f'assets/studio/{repo}-{lang}.svg', card(p, lang))
         url = link(p, lang)
         cells.append(f'[![{title} — {desc}](assets/studio/{repo}-{lang}.svg)]({url})<br>**[{title}]({url})**')
+    cells += [''] * (len(cells) % 2)
     out += '| | |\n|---|---|\n' + '\n'.join(f'| {cells[i]} | {cells[i + 1]} |' for i in range(0, len(cells), 2)) + '\n\n'
     out += t['also'] + '\n\n'
     out += t['fit'] + '\n\n' + t['fit_note'] + '\n\n' + DIAGRAM[lang] + '\n\n'
