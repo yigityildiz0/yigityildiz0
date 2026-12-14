@@ -1,4 +1,4 @@
-"""Render the GitHub profile (README.md, README.tr.md and the SVG assets).
+"""Render the GitHub profile (one bilingual README.md, English first then Turkish, and the SVG assets).
 
 Standard library only; no network. Run from anywhere:
     python tools/render_profile.py            # README + SVG assets
@@ -150,9 +150,15 @@ def social(p):
     return svg(1280, 640, f'{title} — {d_en}', body)
 
 
+# README'si tek dosyada iki dilli (önce İngilizce, sonra Türkçe) olan depolar
+BIRLESIK = {'orkestra', 'claude-usage-band', 'claude-pixel-office', 'yorunge-tema', 'betterdiscord-auto-repair-launcher'}
+
+
 def link(p, lang):
     repo, *_, has_tr = p
-    return GH + repo + ('/blob/main/README.tr.md' if lang == 'tr' and has_tr else '')
+    if lang == 'tr' and has_tr:
+        return GH + repo + ('#turkce' if repo in BIRLESIK else '/blob/main/README.tr.md')
+    return GH + repo
 
 
 INSTALL = {
@@ -167,7 +173,7 @@ INSTALL = {
     ],
     'tr': [
         ('Kadran', 'Windows 10/11', 'Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir'),
-        ('Orkestra', 'Claude Code (+ Codex, Antigravity)', '`~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra/blob/main/README.tr.md#kurulum))'),
+        ('Orkestra', 'Claude Code (+ Codex, Antigravity)', '`~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra#turkce#kurulum))'),
         ('Claude Usage Band', 'Claude Code', '`/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band`'),
         ('Claude Pixel Office', 'Claude Code', '`/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office`'),
         ('Yörünge', 'Claude masaüstü uygulaması (Code sekmesi)', '`claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema`'),
@@ -239,7 +245,7 @@ def readme(lang):
            f'  <img src="assets/studio/hero-{lang}-light.svg" width="1280" alt="Yiğit Yıldız — '
            + ('yapay zekâ araçları, araştırma ve işe yarayan yazılım' if lang == 'tr' else 'AI tools, research and useful software')
            + '">\n</picture>\n\n')
-    out += '[English](README.md) · [Türkçe](README.tr.md)\n\n'
+    out += ('**English** · [Türkçe](#turkce)\n\n' if lang == 'en' else '[English](#english) · **Türkçe**\n\n')
     out += t['tagline'] + '\n\n' + t['intro'] + '\n\n<p>\n'
     for key, label, bg, fg, url in t['buttons']:
         w, s = button(label, bg, fg)
@@ -261,13 +267,18 @@ def readme(lang):
     out += '\n'.join(f'| **{n}** | {w} | {i} |' for n, w, i in INSTALL[lang]) + '\n\n'
     out += '<details>\n' + t['ai'] + '\n\n' + t['ai_note'] + '\n\n```text\n' + t['ai_prompt'] + '\n```\n\n</details>\n\n'
     out += '---\n\n' + t['foot'] + '\n\n' + t['links'] + '\n'
-    put('README.tr.md' if lang == 'tr' else 'README.md', out)
+    return out
 
 
+ICERIK = {}
 for lang in ('en', 'tr'):
     for theme in ('dark', 'light'):
         put(f'assets/studio/hero-{lang}-{theme}.svg', hero(lang, theme == 'dark'))
-    readme(lang)
+    ICERIK[lang] = readme(lang)
+
+put('README.md', f'<a id="english"></a>\n\n{ICERIK["en"].strip()}\n\n---\n\n<a id="turkce"></a>\n\n{ICERIK["tr"].strip()}\n')
+put('README.tr.md', 'Bu belgenin Türkçe bölümü [README.md](README.md#turkce) dosyasındadır. / '
+    'The Turkish section of this document is in [README.md](README.md#turkce).\n')
 
 if '--social' in sys.argv:
     for p in PROJECTS:
