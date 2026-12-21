@@ -1,0 +1,27 @@
+name: Refresh profile
+# Adds new public repositories to the star map and updates versions, once a day or on demand.
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/**']
+permissions:
+  contents: write
+concurrency: profile
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/render_profile.py --sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh the project map'
+          git push

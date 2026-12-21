@@ -1,38 +1,43 @@
 <a id="english"></a>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/studio/hero-en-dark.svg">
-  <img src="assets/studio/hero-en-light.svg" width="1280" alt="Yiğit Yıldız — AI tools, research and useful software">
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/map/en-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/map/en-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/map/en-dark.svg"><img src="assets/map/en-light.svg" width="1000" alt="Yiğit Yıldız"></picture>
 
 **English** · [Türkçe](#turkce)
 
-### Turning ideas into things you can use.
+I'm a final-year physiotherapy student in Istanbul who also builds software. I use Claude, Codex and Gemini side by side, and most of these tools make that easier: see what is left of each limit, send every task to the right model, watch the agents work. Every repository here is free and open source.
 
-I build open tools for working with several AI models at once: see how much of your limits is left, send each task to the right model, watch your agents work, and get proper Turkish out of them. Everything here is free and open source.
-
-<p>
-<a href="#projects"><img src="assets/studio/button-projects-en.svg" width="119" height="48" alt="Projects"></a>
-<a href="#quick-install"><img src="assets/studio/button-install-en.svg" width="150" height="48" alt="Quick install"></a>
-<a href="https://iamyigit.com"><img src="assets/studio/button-website-en.svg" width="144" height="48" alt="My website"></a>
-</p>
+[Projects](#projects) · [How they fit together](#how-they-fit-together) · [Install](#install) · [iamyigit.com](https://iamyigit.com)
 
 ## Projects
 
-Each card opens the project and its guide.
+### Work with several AI models
 
-| | |
-|---|---|
-| [![Kadran — Every AI limit on one dial.](assets/studio/kadran-en.svg)](https://github.com/yigityildiz0/kadran)<br>**[Kadran](https://github.com/yigityildiz0/kadran)** | [![Orkestra — The right model and effort for every task.](assets/studio/orkestra-en.svg)](https://github.com/yigityildiz0/orkestra)<br>**[Orkestra](https://github.com/yigityildiz0/orkestra)** |
-| [![Claude Usage Band — Limits, forecast and context above the prompt.](assets/studio/claude-usage-band-en.svg)](https://github.com/yigityildiz0/claude-usage-band)<br>**[Claude Usage Band](https://github.com/yigityildiz0/claude-usage-band)** | [![Claude Pixel Office — Watch your agents work at their desks.](assets/studio/claude-pixel-office-en.svg)](https://github.com/yigityildiz0/claude-pixel-office)<br>**[Claude Pixel Office](https://github.com/yigityildiz0/claude-pixel-office)** |
-| [![Yörünge — A sun, rings and tiny crabs behind your chat.](assets/studio/yorunge-tema-en.svg)](https://github.com/yigityildiz0/yorunge-tema)<br>**[Yörünge](https://github.com/yigityildiz0/yorunge-tema)** | [![Türkçe Usta — Natural Turkish that follows TDK rules.](assets/studio/turkce-usta-en.svg)](https://github.com/yigityildiz0/turkce-usta)<br>**[Türkçe Usta](https://github.com/yigityildiz0/turkce-usta)** |
-| [![BetterDiscord Launcher — A clearer path from diagnosis to repair.](assets/studio/betterdiscord-auto-repair-launcher-en.svg)](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher)<br>**[BetterDiscord Launcher](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher)** |  |
+<p>
+<a href="https://github.com/yigityildiz0/kadran"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/kadran-en-dark.svg"><img src="assets/cards/kadran-en-light.svg" width="415" alt="Kadran: Windows tray app that shows how much of your Claude Code, Codex and Antigravity limits is left."></picture></a>
+<a href="https://github.com/yigityildiz0/orkestra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orkestra-en-dark.svg"><img src="assets/cards/orkestra-en-light.svg" width="415" alt="Orkestra: Sends each task to a model and effort that can do it well without draining your limits."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-usage-band"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-usage-band-en-dark.svg"><img src="assets/cards/claude-usage-band-en-light.svg" width="415" alt="Claude Usage Band: Keeps your limits, the run-out forecast and context use above the Claude Code prompt."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-pixel-office"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-pixel-office-en-dark.svg"><img src="assets/cards/claude-pixel-office-en-light.svg" width="415" alt="Claude Pixel Office: Shows Claude Code at work as a live pixel-art office, with your agents at their desks."></picture></a>
+</p>
 
-Also here: [iamyigit-site](https://github.com/yigityildiz0/iamyigit-site), a bilingual Next.js personal-site starter (Turkish and English, light and dark themes, tests).
+### See inside your Obsidian vault
+
+<p>
+<a href="https://github.com/yigityildiz0/obsidian-mindscape"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-mindscape-en-dark.svg"><img src="assets/cards/obsidian-mindscape-en-light.svg" width="415" alt="Mindscape: Turns your Obsidian vault into a 3D brain or galaxy you can fly through."></picture></a>
+<a href="https://github.com/yigityildiz0/obsidian-agent-pulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-agent-pulse-en-dark.svg"><img src="assets/cards/obsidian-agent-pulse-en-light.svg" width="415" alt="Agent Pulse: Shows which AI agent is reading or writing your Obsidian vault, live."></picture></a>
+</p>
+
+### Language, looks and Windows
+
+<p>
+<a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/turkce-usta-en-dark.svg"><img src="assets/cards/turkce-usta-en-light.svg" width="415" alt="Türkçe Usta: Skill that makes AI write natural Turkish that follows TDK spelling rules."></picture></a>
+<a href="https://github.com/yigityildiz0/yorunge-tema"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yorunge-tema-en-dark.svg"><img src="assets/cards/yorunge-tema-en-light.svg" width="415" alt="Yörünge: Claude Code theme: a sun, orbit rings and tiny crabs behind the chat."></picture></a>
+<a href="https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/betterdiscord-auto-repair-launcher-en-dark.svg"><img src="assets/cards/betterdiscord-auto-repair-launcher-en-light.svg" width="415" alt="BetterDiscord Launcher: Checks Discord after updates and repairs BetterDiscord with its official tool."></picture></a>
+<a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/web-en-dark.svg"><img src="assets/cards/web-en-light.svg" width="415" alt="iamyigit.com: My website: literature search, a test guide and a gait lab for physiotherapy, plus small games."></picture></a>
+</p>
 
 ## How they fit together
 
-Every project works on its own. Install Kadran as well and the others get live data from it: the usage band and Orkestra read the remaining limits, and Pixel Office seats agents running in other terminals.
+Every project works on its own. Install Kadran as well and the usage band, Pixel Office and Orkestra get live data from it: remaining limits, and agents running in other terminals. In Obsidian, Mindscape draws the events of Agent Pulse by itself.
 
 ```mermaid
 flowchart LR
@@ -40,11 +45,12 @@ flowchart LR
   B -->|"outside agents"| P["Claude Pixel Office"]
   B -->|"live quotas"| O["Orkestra"]
   O -->|"routes work to"| M["Claude · Codex · Antigravity"]
-  U <-->|"one auto-compact setting"| P
   T["Türkçe Usta"] -.->|"works in any agent"| M
+  M -.->|"read and write notes"| A["Agent Pulse"]
+  A -->|"live pulses"| S["Mindscape"]
 ```
 
-## Quick install
+## Install
 
 | Project | Works with | Install |
 |---|---|---|
@@ -52,8 +58,10 @@ flowchart LR
 | **Orkestra** | Claude Code (+ Codex, Antigravity) | Clone into `~/.claude/skills/orkestra`, then run `ork.py kur` ([steps](https://github.com/yigityildiz0/orkestra#install)) |
 | **Claude Usage Band** | Claude Code | `/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band` |
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |
-| **Yörünge** | Claude desktop app (Code tab) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
+| **Mindscape** | Obsidian 1.8.7+ | Add `yigityildiz0/obsidian-mindscape` in the BRAT plugin ([steps](https://github.com/yigityildiz0/obsidian-mindscape#install)) |
+| **Agent Pulse** | Obsidian 1.8.7+ (desktop) | Add `yigityildiz0/obsidian-agent-pulse` in the BRAT plugin, then connect your agents ([steps](https://github.com/yigityildiz0/obsidian-agent-pulse#install)) |
 | **Türkçe Usta** | Claude Code, Codex, Gemini CLI | Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) |
+| **Yörünge** | Claude desktop app (Code tab) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
 | **BetterDiscord Launcher** | Windows 10/11 | Download from [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) |
 
 <details>
@@ -62,54 +70,59 @@ flowchart LR
 Paste this into Claude Code, Codex or Antigravity and replace the project name:
 
 ```text
-Install https://github.com/yigityildiz0/<project> on my computer. Read its README and AGENTS.md first, follow the steps for my system, then run the checks it lists and tell me the result.
+Install https://github.com/yigityildiz0/<project> on my computer. Read its README first, and AGENTS.md if it has one. Follow the steps for my system, then run the checks it lists and tell me the result.
 ```
 
 </details>
 
 ---
 
-Free and open source; each repository states its license. Not affiliated with Anthropic, OpenAI or Google.
+Each repository states its license. Not affiliated with Anthropic, OpenAI, Google, Obsidian or Discord. The map redraws itself: a new repository gets its star within a day.
 
-[Website](https://iamyigit.com) · [All repositories](https://github.com/yigityildiz0?tab=repositories) · [Profile source](https://github.com/yigityildiz0/yigityildiz0)
+[Website](https://iamyigit.com) · [All repositories](https://github.com/yigityildiz0?tab=repositories) · [How this page is made](https://github.com/yigityildiz0/yigityildiz0/blob/main/tools/render_profile.py)
 
 ---
 
 <a id="turkce"></a>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/studio/hero-tr-dark.svg">
-  <img src="assets/studio/hero-tr-light.svg" width="1280" alt="Yiğit Yıldız — yapay zekâ araçları, araştırma ve işe yarayan yazılım">
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/map/tr-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/map/tr-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/map/tr-dark.svg"><img src="assets/map/tr-light.svg" width="1000" alt="Yiğit Yıldız"></picture>
 
 [English](#english) · **Türkçe**
 
-### Fikirleri işe yarayan şeylere dönüştürmek.
+İstanbul'da fizyoterapi son sınıf öğrencisiyim, bir yandan da yazılım yapıyorum. Claude, Codex ve Gemini'yi yan yana kullanıyorum; buradaki araçların çoğu bunu kolaylaştırıyor: Hangi limitten ne kaldığını gör, her işi doğru modele gönder, ajanlarını çalışırken izle. Buradaki bütün depolar ücretsiz ve açık kaynak.
 
-Birden çok yapay zekâ modeliyle aynı anda çalışmak için açık araçlar yapıyorum: limitlerinden ne kaldığını gör, her işi doğru modele gönder, ajanlarını çalışırken izle, Türkçeyi düzgün yazdır. Buradaki her şey ücretsiz ve açık kaynak.
-
-<p>
-<a href="#projeler"><img src="assets/studio/button-projects-tr.svg" width="115" height="48" alt="Projeler"></a>
-<a href="#kurulum"><img src="assets/studio/button-install-tr.svg" width="118" height="48" alt="Kurulum"></a>
-<a href="https://iamyigit.com"><img src="assets/studio/button-website-tr.svg" width="136" height="48" alt="Web sitem"></a>
-</p>
+[Projeler](#projeler) · [Birlikte nasıl çalışır](#birlikte-nasıl-çalışır) · [Kurulum](#kurulum) · [iamyigit.com](https://iamyigit.com)
 
 ## Projeler
 
-Her kart projeyi ve rehberini açar.
+### Birden çok yapay zekâ modeliyle çalış
 
-| | |
-|---|---|
-| [![Kadran — Tüm YZ limitlerin tek kadranda.](assets/studio/kadran-tr.svg)](https://github.com/yigityildiz0/kadran/blob/main/README.tr.md)<br>**[Kadran](https://github.com/yigityildiz0/kadran/blob/main/README.tr.md)** | [![Orkestra — Her işe doğru model, doğru efor.](assets/studio/orkestra-tr.svg)](https://github.com/yigityildiz0/orkestra#turkce)<br>**[Orkestra](https://github.com/yigityildiz0/orkestra#turkce)** |
-| [![Claude Usage Band — Limit, tahmin ve bağlam istem kutusunda.](assets/studio/claude-usage-band-tr.svg)](https://github.com/yigityildiz0/claude-usage-band#turkce)<br>**[Claude Usage Band](https://github.com/yigityildiz0/claude-usage-band#turkce)** | [![Claude Pixel Office — Ajanlarını masalarında çalışırken izle.](assets/studio/claude-pixel-office-tr.svg)](https://github.com/yigityildiz0/claude-pixel-office#turkce)<br>**[Claude Pixel Office](https://github.com/yigityildiz0/claude-pixel-office#turkce)** |
-| [![Yörünge — Sohbetin arkasında güneş, halka ve yengeç.](assets/studio/yorunge-tema-tr.svg)](https://github.com/yigityildiz0/yorunge-tema#turkce)<br>**[Yörünge](https://github.com/yigityildiz0/yorunge-tema#turkce)** | [![Türkçe Usta — Doğal ve TDK kurallarına uygun Türkçe.](assets/studio/turkce-usta-tr.svg)](https://github.com/yigityildiz0/turkce-usta)<br>**[Türkçe Usta](https://github.com/yigityildiz0/turkce-usta)** |
-| [![BetterDiscord Launcher — Tanıdan onarıma daha açık bir yol.](assets/studio/betterdiscord-auto-repair-launcher-tr.svg)](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher#turkce)<br>**[BetterDiscord Launcher](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher#turkce)** |  |
+<p>
+<a href="https://github.com/yigityildiz0/kadran/blob/main/README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/kadran-tr-dark.svg"><img src="assets/cards/kadran-tr-light.svg" width="415" alt="Kadran: Claude Code, Codex ve Antigravity limitlerinden ne kaldığını sistem tepsisinde gösterir."></picture></a>
+<a href="https://github.com/yigityildiz0/orkestra#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orkestra-tr-dark.svg"><img src="assets/cards/orkestra-tr-light.svg" width="415" alt="Orkestra: Her işi, limitini tüketmeden iyi yapabilecek modele ve efora gönderir."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-usage-band#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-usage-band-tr-dark.svg"><img src="assets/cards/claude-usage-band-tr-light.svg" width="415" alt="Claude Usage Band: Limitleri, bitiş tahminini ve bağlam kullanımını Claude Code istem kutusunun üstünde tutar."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-pixel-office#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-pixel-office-tr-dark.svg"><img src="assets/cards/claude-pixel-office-tr-light.svg" width="415" alt="Claude Pixel Office: Claude Code&#x27;un çalışmasını canlı bir piksel ofise çevirir; ajanların masalarında çalışır."></picture></a>
+</p>
 
-Ayrıca: [iamyigit-site](https://github.com/yigityildiz0/iamyigit-site/blob/main/README.tr.md), iki dilli (Türkçe ve İngilizce) Next.js kişisel site başlangıç projesi; açık/koyu tema ve testlerle.
+### Obsidian kasanın içini gör
+
+<p>
+<a href="https://github.com/yigityildiz0/obsidian-mindscape#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-mindscape-tr-dark.svg"><img src="assets/cards/obsidian-mindscape-tr-light.svg" width="415" alt="Mindscape: Obsidian kasanı, içinde gezebileceğin üç boyutlu bir beyne ya da galaksiye çevirir."></picture></a>
+<a href="https://github.com/yigityildiz0/obsidian-agent-pulse#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-agent-pulse-tr-dark.svg"><img src="assets/cards/obsidian-agent-pulse-tr-light.svg" width="415" alt="Agent Pulse: Hangi yapay zekâ ajanının Obsidian kasanı okuduğunu ya da yazdığını canlı gösterir."></picture></a>
+</p>
+
+### Dil, görünüm ve Windows
+
+<p>
+<a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/turkce-usta-tr-dark.svg"><img src="assets/cards/turkce-usta-tr-light.svg" width="415" alt="Türkçe Usta: Yapay zekâya doğal ve TDK&#x27;ye uygun Türkçe yazdıran beceri."></picture></a>
+<a href="https://github.com/yigityildiz0/yorunge-tema#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yorunge-tema-tr-dark.svg"><img src="assets/cards/yorunge-tema-tr-light.svg" width="415" alt="Yörünge: Claude Code teması: sohbetin arkasında güneş, yörünge halkaları ve minik yengeçler."></picture></a>
+<a href="https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/betterdiscord-auto-repair-launcher-tr-dark.svg"><img src="assets/cards/betterdiscord-auto-repair-launcher-tr-light.svg" width="415" alt="BetterDiscord Launcher: Güncellemelerden sonra Discord&#x27;u kontrol eder, BetterDiscord&#x27;u resmî aracıyla onarır."></picture></a>
+<a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/web-tr-dark.svg"><img src="assets/cards/web-tr-light.svg" width="415" alt="iamyigit.com: Web sitem: fizyoterapi için literatür arama, test rehberi ve yürüyüş laboratuvarı, bir de küçük oyunlar."></picture></a>
+</p>
 
 ## Birlikte nasıl çalışır
 
-Her proje tek başına çalışır. Kadran’ı da kurarsan diğerleri ondan canlı veri alır: kota bandı ve Orkestra kalan limitleri okur, Pixel Office başka terminallerde çalışan ajanları da masaya oturtur.
+Her proje tek başına çalışır. Kadran'ı da kurarsan kota bandı, Pixel Office ve Orkestra ondan canlı veri alır: kalan limitler ve başka terminallerde çalışan ajanlar. Obsidian tarafında Mindscape, Agent Pulse'ın olaylarını kendi içinde çizer.
 
 ```mermaid
 flowchart LR
@@ -117,8 +130,9 @@ flowchart LR
   B -->|"dış ajanlar"| P["Claude Pixel Office"]
   B -->|"canlı kota"| O["Orkestra"]
   O -->|"işi dağıtır"| M["Claude · Codex · Antigravity"]
-  U <-->|"tek oto-sıkıştırma ayarı"| P
   T["Türkçe Usta"] -.->|"her ajanda çalışır"| M
+  M -.->|"notları okur ve yazar"| A["Agent Pulse"]
+  A -->|"canlı atımlar"| S["Mindscape"]
 ```
 
 ## Kurulum
@@ -126,26 +140,28 @@ flowchart LR
 | Proje | Nerede çalışır | Kurulum |
 |---|---|---|
 | **Kadran** | Windows 10/11 | Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir |
-| **Orkestra** | Claude Code (+ Codex, Antigravity) | `~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra#turkce#kurulum)) |
+| **Orkestra** | Claude Code (+ Codex, Antigravity) | `~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra#kurulum)) |
 | **Claude Usage Band** | Claude Code | `/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band` |
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |
-| **Yörünge** | Claude masaüstü uygulaması (Code sekmesi) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
+| **Mindscape** | Obsidian 1.8.7+ | BRAT eklentisine `yigityildiz0/obsidian-mindscape` ekle ([adımlar](https://github.com/yigityildiz0/obsidian-mindscape#kurulum)) |
+| **Agent Pulse** | Obsidian 1.8.7+ (masaüstü) | BRAT eklentisine `yigityildiz0/obsidian-agent-pulse` ekle, sonra ajanlarını bağla ([adımlar](https://github.com/yigityildiz0/obsidian-agent-pulse#kurulum)) |
 | **Türkçe Usta** | Claude Code, Codex, Gemini CLI | [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir |
+| **Yörünge** | Claude masaüstü uygulaması (Code sekmesi) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
 | **BetterDiscord Launcher** | Windows 10/11 | [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir |
 
 <details>
 <summary><strong>Kurulumu yapay zekâna mı bırakmak istersin?</strong></summary>
 
-Bunu Claude Code, Codex ya da Antigravity’ye yapıştır, proje adını değiştir:
+Bunu Claude Code, Codex ya da Antigravity'ye yapıştır, proje adını değiştir:
 
 ```text
-https://github.com/yigityildiz0/<proje> projesini bilgisayarıma kur. Önce README ve AGENTS.md dosyalarını oku, sistemime uygun adımları izle, sonra belgede yazan kontrolleri çalıştırıp sonucu bana söyle.
+https://github.com/yigityildiz0/<proje> projesini bilgisayarıma kur. Önce README dosyasını, varsa AGENTS.md dosyasını oku. Sistemime uygun adımları izle, sonra belgede yazan kontrolleri çalıştırıp sonucu bana söyle.
 ```
 
 </details>
 
 ---
 
-Ücretsiz ve açık kaynak; her repo kendi lisansını belirtir. Anthropic, OpenAI ya da Google ile bağlantısı yoktur.
+Her depo kendi lisansını belirtir. Anthropic, OpenAI, Google, Obsidian ya da Discord ile bağlantısı yoktur. Harita kendini yeniler: Yeni depo en geç bir gün içinde yıldızını alır.
 
-[Web sitem](https://iamyigit.com) · [Tüm repolar](https://github.com/yigityildiz0?tab=repositories) · [Profil kaynağı](https://github.com/yigityildiz0/yigityildiz0)
+[Web sitem](https://iamyigit.com) · [Bütün depolar](https://github.com/yigityildiz0?tab=repositories) · [Bu sayfa nasıl yapılıyor](https://github.com/yigityildiz0/yigityildiz0/blob/main/tools/render_profile.py)

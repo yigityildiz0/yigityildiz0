@@ -1,0 +1,194 @@
+[
+  {
+    "repo": "kadran",
+    "title": "Kadran",
+    "group": "ai",
+    "icon": "gauge",
+    "star": [560, 118],
+    "desc": {
+      "en": "Windows tray app that shows how much of your Claude Code, Codex and Antigravity limits is left.",
+      "tr": "Claude Code, Codex ve Antigravity limitlerinden ne kaldığını sistem tepsisinde gösterir."
+    },
+    "works": {
+      "en": "Windows 10/11",
+      "tr": "Windows 10/11"
+    },
+    "install": {
+      "en": "Download the setup file from [Releases](https://github.com/yigityildiz0/kadran/releases/latest)",
+      "tr": "Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir"
+    },
+    "tr_link": "/blob/main/README.tr.md"
+  },
+  {
+    "repo": "orkestra",
+    "title": "Orkestra",
+    "group": "ai",
+    "icon": "orchestra",
+    "star": [648, 212],
+    "desc": {
+      "en": "Sends each task to a model and effort that can do it well without draining your limits.",
+      "tr": "Her işi, limitini tüketmeden iyi yapabilecek modele ve efora gönderir."
+    },
+    "works": {
+      "en": "Claude Code (+ Codex, Antigravity)",
+      "tr": "Claude Code (+ Codex, Antigravity)"
+    },
+    "install": {
+      "en": "Clone into `~/.claude/skills/orkestra`, then run `ork.py kur` ([steps](https://github.com/yigityildiz0/orkestra#install))",
+      "tr": "`~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra#kurulum))"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "repo": "claude-usage-band",
+    "title": "Claude Usage Band",
+    "group": "ai",
+    "icon": "band",
+    "star": [520, 262],
+    "desc": {
+      "en": "Keeps your limits, the run-out forecast and context use above the Claude Code prompt.",
+      "tr": "Limitleri, bitiş tahminini ve bağlam kullanımını Claude Code istem kutusunun üstünde tutar."
+    },
+    "works": {
+      "en": "Claude Code",
+      "tr": "Claude Code"
+    },
+    "install": {
+      "en": "`/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band`",
+      "tr": "`/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band`"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "repo": "claude-pixel-office",
+    "title": "Claude Pixel Office",
+    "group": "ai",
+    "icon": "office",
+    "star": [596, 338],
+    "desc": {
+      "en": "Shows Claude Code at work as a live pixel-art office, with your agents at their desks.",
+      "tr": "Claude Code'un çalışmasını canlı bir piksel ofise çevirir; ajanların masalarında çalışır."
+    },
+    "works": {
+      "en": "Claude Code",
+      "tr": "Claude Code"
+    },
+    "install": {
+      "en": "`/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office`",
+      "tr": "`/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office`"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "repo": "obsidian-mindscape",
+    "title": "Mindscape",
+    "group": "notes",
+    "icon": "brain",
+    "star": [742, 82],
+    "desc": {
+      "en": "Turns your Obsidian vault into a 3D brain or galaxy you can fly through.",
+      "tr": "Obsidian kasanı, içinde gezebileceğin üç boyutlu bir beyne ya da galaksiye çevirir."
+    },
+    "works": {
+      "en": "Obsidian 1.8.7+",
+      "tr": "Obsidian 1.8.7+"
+    },
+    "install": {
+      "en": "Add `yigityildiz0/obsidian-mindscape` in the BRAT plugin ([steps](https://github.com/yigityildiz0/obsidian-mindscape#install))",
+      "tr": "BRAT eklentisine `yigityildiz0/obsidian-mindscape` ekle ([adımlar](https://github.com/yigityildiz0/obsidian-mindscape#kurulum))"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "repo": "obsidian-agent-pulse",
+    "title": "Agent Pulse",
+    "group": "notes",
+    "icon": "pulse",
+    "star": [848, 158],
+    "desc": {
+      "en": "Shows which AI agent is reading or writing your Obsidian vault, live.",
+      "tr": "Hangi yapay zekâ ajanının Obsidian kasanı okuduğunu ya da yazdığını canlı gösterir."
+    },
+    "works": {
+      "en": "Obsidian 1.8.7+ (desktop)",
+      "tr": "Obsidian 1.8.7+ (masaüstü)"
+    },
+    "install": {
+      "en": "Add `yigityildiz0/obsidian-agent-pulse` in the BRAT plugin, then connect your agents ([steps](https://github.com/yigityildiz0/obsidian-agent-pulse#install))",
+      "tr": "BRAT eklentisine `yigityildiz0/obsidian-agent-pulse` ekle, sonra ajanlarını bağla ([adımlar](https://github.com/yigityildiz0/obsidian-agent-pulse#kurulum))"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "repo": "turkce-usta",
+    "title": "Türkçe Usta",
+    "group": "other",
+    "icon": "language",
+    "star": [770, 268],
+    "desc": {
+      "en": "Skill that makes AI write natural Turkish that follows TDK spelling rules.",
+      "tr": "Yapay zekâya doğal ve TDK'ye uygun Türkçe yazdıran beceri."
+    },
+    "works": {
+      "en": "Claude Code, Codex, Gemini CLI",
+      "tr": "Claude Code, Codex, Gemini CLI"
+    },
+    "install": {
+      "en": "Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip)",
+      "tr": "[turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir"
+    },
+    "tr_link": ""
+  },
+  {
+    "repo": "yorunge-tema",
+    "title": "Yörünge",
+    "group": "other",
+    "icon": "orbit",
+    "star": [888, 304],
+    "desc": {
+      "en": "Claude Code theme: a sun, orbit rings and tiny crabs behind the chat.",
+      "tr": "Claude Code teması: sohbetin arkasında güneş, yörünge halkaları ve minik yengeçler."
+    },
+    "works": {
+      "en": "Claude desktop app (Code tab)",
+      "tr": "Claude masaüstü uygulaması (Code sekmesi)"
+    },
+    "install": {
+      "en": "`claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema`",
+      "tr": "`claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema`"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "repo": "betterdiscord-auto-repair-launcher",
+    "title": "BetterDiscord Launcher",
+    "group": "other",
+    "icon": "utility",
+    "star": [764, 378],
+    "desc": {
+      "en": "Checks Discord after updates and repairs BetterDiscord with its official tool.",
+      "tr": "Güncellemelerden sonra Discord'u kontrol eder, BetterDiscord'u resmî aracıyla onarır."
+    },
+    "works": {
+      "en": "Windows 10/11",
+      "tr": "Windows 10/11"
+    },
+    "install": {
+      "en": "Download from [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest)",
+      "tr": "[Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir"
+    },
+    "tr_link": "#turkce"
+  },
+  {
+    "url": "https://iamyigit.com",
+    "title": "iamyigit.com",
+    "kicker": "Web",
+    "group": "other",
+    "icon": "web",
+    "star": [918, 352],
+    "desc": {
+      "en": "My website: literature search, a test guide and a gait lab for physiotherapy, plus small games.",
+      "tr": "Web sitem: fizyoterapi için literatür arama, test rehberi ve yürüyüş laboratuvarı, bir de küçük oyunlar."
+    }
+  }
+]
