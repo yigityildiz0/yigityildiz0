@@ -66,8 +66,8 @@
     "icon": "office",
     "star": [596, 338],
     "desc": {
-      "en": "Shows Claude Code at work as a live pixel-art office, with your agents at their desks.",
-      "tr": "Claude Code'un çalışmasını canlı bir piksel ofise çevirir; ajanların masalarında çalışır."
+      "en": "A Claude Code mod that shows your chat at work as a live pixel-art office, with your agents at their desks.",
+      "tr": "Sohbetindeki çalışmayı canlı bir piksel ofiste gösteren Claude Code modu; ajanların masalarında çalışır."
     },
     "works": {
       "en": "Claude Code",
