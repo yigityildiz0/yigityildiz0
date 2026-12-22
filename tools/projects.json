@@ -130,8 +130,8 @@
       "tr": "Yapay zekâya doğal ve TDK'ye uygun Türkçe yazdıran beceri."
     },
     "works": {
-      "en": "Claude Code, Codex, Gemini CLI",
-      "tr": "Claude Code, Codex, Gemini CLI"
+      "en": "Claude, ChatGPT, Gemini, Codex, Antigravity",
+      "tr": "Claude, ChatGPT, Gemini, Codex, Antigravity"
     },
     "install": {
       "en": "Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip)",

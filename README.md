@@ -60,7 +60,7 @@ flowchart LR
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |
 | **Mindscape** | Obsidian 1.8.7+ | Add `yigityildiz0/obsidian-mindscape` in the BRAT plugin ([steps](https://github.com/yigityildiz0/obsidian-mindscape#install)) |
 | **Agent Pulse** | Obsidian 1.8.7+ (desktop) | Add `yigityildiz0/obsidian-agent-pulse` in the BRAT plugin, then connect your agents ([steps](https://github.com/yigityildiz0/obsidian-agent-pulse#install)) |
-| **Türkçe Usta** | Claude Code, Codex, Gemini CLI | Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) |
+| **Türkçe Usta** | Claude, ChatGPT, Gemini, Codex, Antigravity | Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) |
 | **Yörünge** | Claude desktop app (Code tab) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
 | **BetterDiscord Launcher** | Windows 10/11 | Download from [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) |
 
@@ -145,7 +145,7 @@ flowchart LR
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |
 | **Mindscape** | Obsidian 1.8.7+ | BRAT eklentisine `yigityildiz0/obsidian-mindscape` ekle ([adımlar](https://github.com/yigityildiz0/obsidian-mindscape#kurulum)) |
 | **Agent Pulse** | Obsidian 1.8.7+ (masaüstü) | BRAT eklentisine `yigityildiz0/obsidian-agent-pulse` ekle, sonra ajanlarını bağla ([adımlar](https://github.com/yigityildiz0/obsidian-agent-pulse#kurulum)) |
-| **Türkçe Usta** | Claude Code, Codex, Gemini CLI | [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir |
+| **Türkçe Usta** | Claude, ChatGPT, Gemini, Codex, Antigravity | [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir |
 | **Yörünge** | Claude masaüstü uygulaması (Code sekmesi) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
 | **BetterDiscord Launcher** | Windows 10/11 | [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir |
 
