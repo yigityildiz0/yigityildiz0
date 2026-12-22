@@ -22,11 +22,11 @@
   "obsidian-agent-pulse": {
     "language": "TypeScript",
     "version": "1.0.1",
-    "pushed": "2026-12-20"
+    "pushed": "2026-12-21"
   },
   "obsidian-mindscape": {
     "language": "TypeScript",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "pushed": "2026-12-21"
   },
   "orkestra": {
@@ -41,7 +41,7 @@
   },
   "yorunge-tema": {
     "language": "JavaScript",
-    "version": "v0.3.0",
-    "pushed": "2026-12-14"
+    "version": "v0.3.1",
+    "pushed": "2026-12-22"
   }
 }
