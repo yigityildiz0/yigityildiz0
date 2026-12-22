@@ -1,8 +1,8 @@
 {
   "betterdiscord-auto-repair-launcher": {
     "language": "C#",
-    "version": "v1.0.3",
-    "pushed": "2026-12-14"
+    "version": "v1.0.4",
+    "pushed": "2026-12-22"
   },
   "claude-pixel-office": {
     "language": "TypeScript",
