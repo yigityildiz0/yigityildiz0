@@ -227,7 +227,7 @@ def hero(lang, theme, projects, facts, narrow=False):
 
     lines = ('Soyadım Yıldız.', 'Bunlar da benim yıldızlarım.') if tr else ('Yıldız means star in Turkish.', 'These are mine.')
     sub = ('Yapay zekâ, notlar ve günlük', 'işler için açık araçlar.') if tr else ('Open tools for AI, notes', 'and everyday work.')
-    legend = 'Büyük yıldız: yakında güncellendi' if tr else 'Bigger star: updated recently'
+    legend = 'Büyük yıldız: yeni güncellendi' if tr else 'Bigger star: updated recently'
     if narrow:
         texts = [(32, 88, 'Yiğit Yıldız', 82, t['fg'], 'bold', -28), (34, 138, lines[0], 25, t['fg'], 'bold'), (34, 169, lines[1], 25, t['fg'], 'bold'),
                  (34, 204, ' '.join(sub), 20, t['sub']), (78, 672, legend, 18, t['sub'])]
