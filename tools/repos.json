@@ -17,7 +17,7 @@
   "obsidian-agent-pulse": {
     "language": "TypeScript",
     "version": "1.2.1",
-    "pushed": "2026-12-23"
+    "pushed": "2026-12-24"
   },
   "obsidian-mindscape": {
     "language": "TypeScript",
@@ -32,11 +32,11 @@
   "turkce-usta": {
     "language": "Python",
     "version": "v5.1.1",
-    "pushed": "2026-12-22"
+    "pushed": "2026-12-24"
   },
   "yorunge-tema": {
     "language": "JavaScript",
     "version": "v0.3.1",
-    "pushed": "2026-12-22"
+    "pushed": "2026-12-24"
   }
 }
