@@ -31,7 +31,6 @@ I'm a final-year physiotherapy student in Istanbul who also builds software. I u
 <p>
 <a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/turkce-usta-en-dark.svg"><img src="assets/cards/turkce-usta-en-light.svg" width="415" alt="Türkçe Usta: Skill that makes AI write natural Turkish that follows TDK spelling rules."></picture></a>
 <a href="https://github.com/yigityildiz0/yorunge-tema"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yorunge-tema-en-dark.svg"><img src="assets/cards/yorunge-tema-en-light.svg" width="415" alt="Yörünge: Claude Code theme: a sun, orbit rings and tiny crabs behind the chat."></picture></a>
-<a href="https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/betterdiscord-auto-repair-launcher-en-dark.svg"><img src="assets/cards/betterdiscord-auto-repair-launcher-en-light.svg" width="415" alt="BetterDiscord Launcher: Checks Discord after updates and repairs BetterDiscord with its official tool."></picture></a>
 <a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/web-en-dark.svg"><img src="assets/cards/web-en-light.svg" width="415" alt="iamyigit.com: My website: literature search, a test guide and a gait lab for physiotherapy, plus small games."></picture></a>
 </p>
 
@@ -62,7 +61,6 @@ flowchart LR
 | **Agent Pulse** | Obsidian 1.8.7+ (desktop) | Add `yigityildiz0/obsidian-agent-pulse` in the BRAT plugin, then connect your agents ([steps](https://github.com/yigityildiz0/obsidian-agent-pulse#install)) |
 | **Türkçe Usta** | Claude, ChatGPT, Gemini, Codex, Antigravity | Download [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) |
 | **Yörünge** | Claude desktop app (Code tab) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
-| **BetterDiscord Launcher** | Windows 10/11 | Download from [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) |
 
 <details>
 <summary><strong>Prefer to let your AI install it?</strong></summary>
@@ -77,7 +75,7 @@ Install https://github.com/yigityildiz0/<project> on my computer. Read its READM
 
 ---
 
-Each repository states its license. Not affiliated with Anthropic, OpenAI, Google, Obsidian or Discord. The map redraws itself: a new repository gets its star within a day.
+Each repository states its license. Not affiliated with Anthropic, OpenAI, Google or Obsidian. The map redraws itself: a new repository gets its star within a day.
 
 [Website](https://iamyigit.com) · [All repositories](https://github.com/yigityildiz0?tab=repositories) · [How this page is made](https://github.com/yigityildiz0/yigityildiz0/blob/main/tools/render_profile.py)
 
@@ -116,7 +114,6 @@ Each repository states its license. Not affiliated with Anthropic, OpenAI, Googl
 <p>
 <a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/turkce-usta-tr-dark.svg"><img src="assets/cards/turkce-usta-tr-light.svg" width="415" alt="Türkçe Usta: Yapay zekâya doğal ve TDK&#x27;ye uygun Türkçe yazdıran beceri."></picture></a>
 <a href="https://github.com/yigityildiz0/yorunge-tema#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yorunge-tema-tr-dark.svg"><img src="assets/cards/yorunge-tema-tr-light.svg" width="415" alt="Yörünge: Claude Code teması: sohbetin arkasında güneş, yörünge halkaları ve minik yengeçler."></picture></a>
-<a href="https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/betterdiscord-auto-repair-launcher-tr-dark.svg"><img src="assets/cards/betterdiscord-auto-repair-launcher-tr-light.svg" width="415" alt="BetterDiscord Launcher: Güncellemelerden sonra Discord&#x27;u kontrol eder, BetterDiscord&#x27;u resmî aracıyla onarır."></picture></a>
 <a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/web-tr-dark.svg"><img src="assets/cards/web-tr-light.svg" width="415" alt="iamyigit.com: Web sitem: fizyoterapi için literatür arama, test rehberi ve yürüyüş laboratuvarı, bir de küçük oyunlar."></picture></a>
 </p>
 
@@ -147,7 +144,6 @@ flowchart LR
 | **Agent Pulse** | Obsidian 1.8.7+ (masaüstü) | BRAT eklentisine `yigityildiz0/obsidian-agent-pulse` ekle, sonra ajanlarını bağla ([adımlar](https://github.com/yigityildiz0/obsidian-agent-pulse#kurulum)) |
 | **Türkçe Usta** | Claude, ChatGPT, Gemini, Codex, Antigravity | [turkce-usta.zip](https://github.com/yigityildiz0/turkce-usta/releases/latest/download/turkce-usta.zip) dosyasını indir |
 | **Yörünge** | Claude masaüstü uygulaması (Code sekmesi) | `claude plugin install yorunge-tema --marketplace yigityildiz0/yorunge-tema` |
-| **BetterDiscord Launcher** | Windows 10/11 | [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir |
 
 <details>
 <summary><strong>Kurulumu yapay zekâna mı bırakmak istersin?</strong></summary>
@@ -162,6 +158,6 @@ https://github.com/yigityildiz0/<proje> projesini bilgisayarıma kur. Önce READ
 
 ---
 
-Her depo kendi lisansını belirtir. Anthropic, OpenAI, Google, Obsidian ya da Discord ile bağlantısı yoktur. Harita kendini yeniler: Yeni depo en geç bir gün içinde yıldızını alır.
+Her depo kendi lisansını belirtir. Anthropic, OpenAI, Google ya da Obsidian ile bağlantısı yoktur. Harita kendini yeniler: Yeni depo en geç bir gün içinde yıldızını alır.
 
 [Web sitem](https://iamyigit.com) · [Bütün depolar](https://github.com/yigityildiz0?tab=repositories) · [Bu sayfa nasıl yapılıyor](https://github.com/yigityildiz0/yigityildiz0/blob/main/tools/render_profile.py)

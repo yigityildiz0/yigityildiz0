@@ -160,26 +160,6 @@
     "tr_link": "#turkce"
   },
   {
-    "repo": "betterdiscord-auto-repair-launcher",
-    "title": "BetterDiscord Launcher",
-    "group": "other",
-    "icon": "utility",
-    "star": [764, 378],
-    "desc": {
-      "en": "Checks Discord after updates and repairs BetterDiscord with its official tool.",
-      "tr": "Güncellemelerden sonra Discord'u kontrol eder, BetterDiscord'u resmî aracıyla onarır."
-    },
-    "works": {
-      "en": "Windows 10/11",
-      "tr": "Windows 10/11"
-    },
-    "install": {
-      "en": "Download from [Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest)",
-      "tr": "[Releases](https://github.com/yigityildiz0/betterdiscord-auto-repair-launcher/releases/latest) sayfasından indir"
-    },
-    "tr_link": "#turkce"
-  },
-  {
     "url": "https://iamyigit.com",
     "title": "iamyigit.com",
     "kicker": "Web",

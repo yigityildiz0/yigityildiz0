@@ -296,7 +296,7 @@ TEXT = {
         install='## Install', cols='| Project | Works with | Install |', see='See the [README]({url})',
         ai='Prefer to let your AI install it?', ai_note='Paste this into Claude Code, Codex or Antigravity and replace the project name:',
         ai_prompt=f'Install {GH}<project> on my computer. Read its README first, and AGENTS.md if it has one. Follow the steps for my system, then run the checks it lists and tell me the result.',
-        foot='Each repository states its license. Not affiliated with Anthropic, OpenAI, Google, Obsidian or Discord. The map redraws itself: a new repository gets its star within a day.',
+        foot='Each repository states its license. Not affiliated with Anthropic, OpenAI, Google or Obsidian. The map redraws itself: a new repository gets its star within a day.',
         links=f'[Website](https://iamyigit.com) · [All repositories](https://github.com/{USER}?tab=repositories) · [How this page is made]({GH}{USER}/blob/main/tools/render_profile.py)'),
     'tr': dict(
         switch='[English](#english) · **Türkçe**',
@@ -309,7 +309,7 @@ TEXT = {
         install='## Kurulum', cols='| Proje | Nerede çalışır | Kurulum |', see='[README]({url}) dosyasına bak',
         ai='Kurulumu yapay zekâna mı bırakmak istersin?', ai_note="Bunu Claude Code, Codex ya da Antigravity'ye yapıştır, proje adını değiştir:",
         ai_prompt=f'{GH}<proje> projesini bilgisayarıma kur. Önce README dosyasını, varsa AGENTS.md dosyasını oku. Sistemime uygun adımları izle, sonra belgede yazan kontrolleri çalıştırıp sonucu bana söyle.',
-        foot='Her depo kendi lisansını belirtir. Anthropic, OpenAI, Google, Obsidian ya da Discord ile bağlantısı yoktur. Harita kendini yeniler: Yeni depo en geç bir gün içinde yıldızını alır.',
+        foot='Her depo kendi lisansını belirtir. Anthropic, OpenAI, Google ya da Obsidian ile bağlantısı yoktur. Harita kendini yeniler: Yeni depo en geç bir gün içinde yıldızını alır.',
         links=f'[Web sitem](https://iamyigit.com) · [Bütün depolar](https://github.com/{USER}?tab=repositories) · [Bu sayfa nasıl yapılıyor]({GH}{USER}/blob/main/tools/render_profile.py)'),
 }
 
