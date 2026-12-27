@@ -16,13 +16,13 @@
   },
   "obsidian-agent-pulse": {
     "language": "TypeScript",
-    "version": "1.2.1",
-    "pushed": "2026-12-24"
+    "version": "1.3.1",
+    "pushed": "2026-12-27"
   },
   "obsidian-mindscape": {
     "language": "TypeScript",
-    "version": "1.4.1",
-    "pushed": "2026-12-24"
+    "version": "1.6.0",
+    "pushed": "2026-12-27"
   },
   "orkestra": {
     "language": "Python",
@@ -31,12 +31,12 @@
   },
   "turkce-usta": {
     "language": "Python",
-    "version": "v5.1.2",
-    "pushed": "2026-12-26"
+    "version": "v5.2.0",
+    "pushed": "2026-12-27"
   },
   "yorunge-tema": {
     "language": "JavaScript",
-    "version": "v0.3.1",
-    "pushed": "2026-12-24"
+    "version": "v0.4.0",
+    "pushed": "2026-12-27"
   }
 }
