@@ -1,13 +1,13 @@
 {
   "claude-pixel-office": {
     "language": "TypeScript",
-    "version": "v4.1.1",
-    "pushed": "2026-12-24"
+    "version": "v4.2.2",
+    "pushed": "2026-12-27"
   },
   "claude-usage-band": {
     "language": "TypeScript",
     "version": "v0.12.1",
-    "pushed": "2026-12-24"
+    "pushed": "2026-12-27"
   },
   "kadran": {
     "language": "Rust",
@@ -35,7 +35,7 @@
     "pushed": "2026-12-27"
   },
   "yorunge-tema": {
-    "language": "JavaScript",
+    "language": "TypeScript",
     "version": "v0.4.0",
     "pushed": "2026-12-27"
   }
