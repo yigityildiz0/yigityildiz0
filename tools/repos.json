@@ -6,8 +6,8 @@
   },
   "claude-usage-band": {
     "language": "TypeScript",
-    "version": "v0.15.1",
-    "pushed": "2026-12-27"
+    "version": "v0.16.1",
+    "pushed": "2026-12-28"
   },
   "kadran": {
     "language": "Rust",
@@ -16,13 +16,13 @@
   },
   "obsidian-agent-pulse": {
     "language": "TypeScript",
-    "version": "1.3.1",
-    "pushed": "2026-12-27"
+    "version": "1.4.0",
+    "pushed": "2026-12-28"
   },
   "obsidian-mindscape": {
     "language": "TypeScript",
-    "version": "1.6.0",
-    "pushed": "2026-12-27"
+    "version": "1.7.1",
+    "pushed": "2026-12-28"
   },
   "orkestra": {
     "language": "Python",
