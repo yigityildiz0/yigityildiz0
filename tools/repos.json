@@ -9,10 +9,20 @@
     "version": "v0.16.1",
     "pushed": "2026-12-28"
   },
+  "instagram-kopru": {
+    "language": "Rust",
+    "version": "v0.5.2",
+    "pushed": "2026-12-28"
+  },
+  "instagram-paneli": {
+    "language": "JavaScript",
+    "version": "v1.0.0",
+    "pushed": "2026-12-28"
+  },
   "kadran": {
     "language": "Rust",
     "version": "v0.3.1",
-    "pushed": "2026-12-06"
+    "pushed": "2026-12-28"
   },
   "obsidian-agent-pulse": {
     "language": "TypeScript",
@@ -21,7 +31,7 @@
   },
   "obsidian-mindscape": {
     "language": "TypeScript",
-    "version": "1.7.1",
+    "version": "1.7.2",
     "pushed": "2026-12-28"
   },
   "orkestra": {
@@ -33,6 +43,11 @@
     "language": "Python",
     "version": "v5.2.0",
     "pushed": "2026-12-27"
+  },
+  "x-kopru": {
+    "language": "JavaScript",
+    "version": "v0.5.2",
+    "pushed": "2026-12-28"
   },
   "yorunge-tema": {
     "language": "TypeScript",

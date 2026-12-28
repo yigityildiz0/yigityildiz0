@@ -50,6 +50,8 @@ ICONS = {   # 48x36 line icons, stroke only
     'utility': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M10 12l6 6-6 6M23 24h12"/>',
     'orbit': '<circle cx="24" cy="18" r="6"/><ellipse cx="24" cy="18" rx="21" ry="8" transform="rotate(-20 24 18)"/><circle cx="41" cy="11" r="2.2"/>',
     'web': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M2 11h44M8 7h1M14 7h1M10 18h12v10H10zM28 18h11M28 24h11"/>',
+    'bridge': '<path d="M2 28h44M8 28V12M40 28V12M2 22c3-2 5-6 6-10 6 13 26 13 32 0 1 4 3 8 6 10M18 21v7M24 22v6M30 21v7"/>',
+    'panel': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M30 2v32M38 10v12M34 18l4 4 4-4"/>',
     'pulse': '<path d="M2 18h10l5-12 9 26 7-17h12"/>',
     'brain': '<path d="M22 4c-9-3-18 3-17 12-4 8 4 17 13 15 3-.6 4-3 4-6zM26 4c9-3 18 3 17 12 4 8-4 17-13 15-3-.6-4-3-4-6z"/><path d="M11 14h5l6 5M37 14h-5l-6 5M13 23h5M35 23h-5"/>',
 }
