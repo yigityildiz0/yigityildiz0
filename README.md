@@ -13,7 +13,6 @@ I'm a final-year physiotherapy student in Istanbul who also builds software. I u
 ### Work with several AI models
 
 <p>
-<a href="https://github.com/yigityildiz0/kadran"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/kadran-en-dark.svg"><img src="assets/cards/kadran-en-light.svg" width="415" alt="Kadran: Windows tray app that shows how much of your Claude Code, Codex and Antigravity limits is left."></picture></a>
 <a href="https://github.com/yigityildiz0/orkestra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orkestra-en-dark.svg"><img src="assets/cards/orkestra-en-light.svg" width="415" alt="Orkestra: Sends each task to a model and effort that can do it well without draining your limits."></picture></a>
 <a href="https://github.com/yigityildiz0/claude-usage-band"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-usage-band-en-dark.svg"><img src="assets/cards/claude-usage-band-en-light.svg" width="415" alt="Claude Usage Band: Keeps your limits, the run-out forecast and context use above the Claude Code prompt."></picture></a>
 <a href="https://github.com/yigityildiz0/claude-pixel-office"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-pixel-office-en-dark.svg"><img src="assets/cards/claude-pixel-office-en-light.svg" width="415" alt="Claude Pixel Office: A Claude Code mod that shows your chat at work as a live pixel-art office, with your agents at their desks."></picture></a>
@@ -37,13 +36,10 @@ I'm a final-year physiotherapy student in Istanbul who also builds software. I u
 
 ## How they fit together
 
-Every project works on its own. Install Kadran as well and the usage band, Pixel Office and Orkestra get live data from it: remaining limits, and agents running in other terminals. In Obsidian, Mindscape draws the events of Agent Pulse by itself.
+Every project works on its own. In Obsidian, Mindscape draws the events of Agent Pulse by itself.
 
 ```mermaid
 flowchart LR
-  B["Kadran<br/>local quota service"] -->|"remaining limits"| U["Claude Usage Band"]
-  B -->|"outside agents"| P["Claude Pixel Office"]
-  B -->|"live quotas"| O["Orkestra"]
   O -->|"routes work to"| M["Claude · Codex · Antigravity"]
   T["Türkçe Usta"] -.->|"works in any agent"| M
   M -.->|"read and write notes"| A["Agent Pulse"]
@@ -54,7 +50,6 @@ flowchart LR
 
 | Project | Works with | Install |
 |---|---|---|
-| **Kadran** | Windows 10/11 | Download the setup file from [Releases](https://github.com/yigityildiz0/kadran/releases/latest) |
 | **Orkestra** | Claude Code (+ Codex, Antigravity) | Clone into `~/.claude/skills/orkestra`, then run `ork.py kur` ([steps](https://github.com/yigityildiz0/orkestra#install)) |
 | **Claude Usage Band** | Claude Code | `/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band` |
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |
@@ -98,7 +93,6 @@ Each repository states its license. Not affiliated with Anthropic, OpenAI, Googl
 ### Birden çok yapay zekâ modeliyle çalış
 
 <p>
-<a href="https://github.com/yigityildiz0/kadran/blob/main/README.tr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/kadran-tr-dark.svg"><img src="assets/cards/kadran-tr-light.svg" width="415" alt="Kadran: Claude Code, Codex ve Antigravity limitlerinden ne kaldığını sistem tepsisinde gösterir."></picture></a>
 <a href="https://github.com/yigityildiz0/orkestra#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orkestra-tr-dark.svg"><img src="assets/cards/orkestra-tr-light.svg" width="415" alt="Orkestra: Her işi, limitini tüketmeden iyi yapabilecek modele ve efora gönderir."></picture></a>
 <a href="https://github.com/yigityildiz0/claude-usage-band#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-usage-band-tr-dark.svg"><img src="assets/cards/claude-usage-band-tr-light.svg" width="415" alt="Claude Usage Band: Limitleri, bitiş tahminini ve bağlam kullanımını Claude Code istem kutusunun üstünde tutar."></picture></a>
 <a href="https://github.com/yigityildiz0/claude-pixel-office#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-pixel-office-tr-dark.svg"><img src="assets/cards/claude-pixel-office-tr-light.svg" width="415" alt="Claude Pixel Office: Sohbetindeki çalışmayı canlı bir piksel ofiste gösteren Claude Code modu; ajanların masalarında çalışır."></picture></a>
@@ -122,13 +116,10 @@ Each repository states its license. Not affiliated with Anthropic, OpenAI, Googl
 
 ## Birlikte nasıl çalışır
 
-Her proje tek başına çalışır. Kadran'ı da kurarsan kota bandı, Pixel Office ve Orkestra ondan canlı veri alır: kalan limitler ve başka terminallerde çalışan ajanlar. Obsidian tarafında Mindscape, Agent Pulse'ın olaylarını kendi içinde çizer.
+Her proje tek başına çalışır. Obsidian tarafında Mindscape, Agent Pulse'ın olaylarını kendi içinde çizer.
 
 ```mermaid
 flowchart LR
-  B["Kadran<br/>yerel kota servisi"] -->|"kalan limitler"| U["Claude Usage Band"]
-  B -->|"dış ajanlar"| P["Claude Pixel Office"]
-  B -->|"canlı kota"| O["Orkestra"]
   O -->|"işi dağıtır"| M["Claude · Codex · Antigravity"]
   T["Türkçe Usta"] -.->|"her ajanda çalışır"| M
   M -.->|"notları okur ve yazar"| A["Agent Pulse"]
@@ -139,7 +130,6 @@ flowchart LR
 
 | Proje | Nerede çalışır | Kurulum |
 |---|---|---|
-| **Kadran** | Windows 10/11 | Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir |
 | **Orkestra** | Claude Code (+ Codex, Antigravity) | `~/.claude/skills/orkestra` klasörüne klonla, sonra `ork.py kur` çalıştır ([adımlar](https://github.com/yigityildiz0/orkestra#kurulum)) |
 | **Claude Usage Band** | Claude Code | `/plugin install kota-bandi --marketplace yigityildiz0/claude-usage-band` |
 | **Claude Pixel Office** | Claude Code | `/plugin install piksel-ofis --marketplace yigityildiz0/claude-pixel-office` |

@@ -1,25 +1,5 @@
 [
   {
-    "repo": "kadran",
-    "title": "Kadran",
-    "group": "ai",
-    "icon": "gauge",
-    "star": [560, 118],
-    "desc": {
-      "en": "Windows tray app that shows how much of your Claude Code, Codex and Antigravity limits is left.",
-      "tr": "Claude Code, Codex ve Antigravity limitlerinden ne kaldığını sistem tepsisinde gösterir."
-    },
-    "works": {
-      "en": "Windows 10/11",
-      "tr": "Windows 10/11"
-    },
-    "install": {
-      "en": "Download the setup file from [Releases](https://github.com/yigityildiz0/kadran/releases/latest)",
-      "tr": "Kurulum dosyasını [Releases](https://github.com/yigityildiz0/kadran/releases/latest) sayfasından indir"
-    },
-    "tr_link": "/blob/main/README.tr.md"
-  },
-  {
     "repo": "orkestra",
     "title": "Orkestra",
     "group": "ai",

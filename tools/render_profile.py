@@ -277,9 +277,6 @@ def card(p, lang, theme, facts):
 
 DIAGRAM = '''```mermaid
 flowchart LR
-  B["Kadran<br/>{service}"] -->|"{left}"| U["Claude Usage Band"]
-  B -->|"{outside}"| P["Claude Pixel Office"]
-  B -->|"{live}"| O["Orkestra"]
   O -->|"{routes}"| M["Claude · Codex · Antigravity"]
   T["Türkçe Usta"] -.->|"{any}"| M
   M -.->|"{notes}"| A["Agent Pulse"]
@@ -292,7 +289,7 @@ TEXT = {
         about="I'm a final-year physiotherapy student in Istanbul who also builds software. I use Claude, Codex and Gemini side by side, and most of these tools make that easier: see what is left of each limit, send every task to the right model, watch the agents work. Every repository here is free and open source.",
         nav='[Projects](#projects) · [How they fit together](#how-they-fit-together) · [Install](#install) · [iamyigit.com](https://iamyigit.com)',
         projects='## Projects', fit='## How they fit together',
-        fit_note='Every project works on its own. Install Kadran as well and the usage band, Pixel Office and Orkestra get live data from it: remaining limits, and agents running in other terminals. In Obsidian, Mindscape draws the events of Agent Pulse by itself.',
+        fit_note='Every project works on its own. In Obsidian, Mindscape draws the events of Agent Pulse by itself.',
         diagram=dict(service='local quota service', left='remaining limits', outside='outside agents', live='live quotas', routes='routes work to',
                      any='works in any agent', notes='read and write notes', pulses='live pulses'),
         install='## Install', cols='| Project | Works with | Install |', see='See the [README]({url})',
@@ -305,7 +302,7 @@ TEXT = {
         about="İstanbul'da fizyoterapi son sınıf öğrencisiyim, bir yandan da yazılım yapıyorum. Claude, Codex ve Gemini'yi yan yana kullanıyorum; buradaki araçların çoğu bunu kolaylaştırıyor: Hangi limitten ne kaldığını gör, her işi doğru modele gönder, ajanlarını çalışırken izle. Buradaki bütün depolar ücretsiz ve açık kaynak.",
         nav='[Projeler](#projeler) · [Birlikte nasıl çalışır](#birlikte-nasıl-çalışır) · [Kurulum](#kurulum) · [iamyigit.com](https://iamyigit.com)',
         projects='## Projeler', fit='## Birlikte nasıl çalışır',
-        fit_note="Her proje tek başına çalışır. Kadran'ı da kurarsan kota bandı, Pixel Office ve Orkestra ondan canlı veri alır: kalan limitler ve başka terminallerde çalışan ajanlar. Obsidian tarafında Mindscape, Agent Pulse'ın olaylarını kendi içinde çizer.",
+        fit_note="Her proje tek başına çalışır. Obsidian tarafında Mindscape, Agent Pulse'ın olaylarını kendi içinde çizer.",
         diagram=dict(service='yerel kota servisi', left='kalan limitler', outside='dış ajanlar', live='canlı kota', routes='işi dağıtır',
                      any='her ajanda çalışır', notes='notları okur ve yazar', pulses='canlı atımlar'),
         install='## Kurulum', cols='| Proje | Nerede çalışır | Kurulum |', see='[README]({url}) dosyasına bak',
