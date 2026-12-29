@@ -1,0 +1,5 @@
+Rubik (Rubik-Regular.ttf, Rubik-Bold.ttf), sürüm 2.300
+Copyright 2015 The Rubik Project Authors (https://github.com/googlefonts/rubik)
+Lisans: SIL Open Font License 1.1 (https://openfontlicense.org). Ticari kullanım serbest; font tek başına satılamaz,
+dağıtılırken telif satırı ve lisans birlikte gider (tam metin: aynı klasördeki Geist-OFL.txt'nin lisans gövdesiyle aynıdır).
+Kaynak: C:\Windows\Fonts'taki kurulu dosyalardan kopyalandı (2026-12-28; indirme yapılmadı).

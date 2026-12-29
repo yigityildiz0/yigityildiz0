@@ -1,4 +1,4 @@
-"""Render the GitHub profile: one bilingual README.md (English, then Turkish) and its SVG star map and cards.
+"""Render the GitHub profile: one bilingual README.md (English, then Turkish) and its SVG cover, map, cards and local preview.
 
 Standard library only.
     python tools/render_profile.py          # render from tools/projects.json + tools/repos.json, no network
@@ -6,7 +6,8 @@ Standard library only.
     python tools/render_profile.py --check  # exit 1 if a curated text is still missing (entries marked "auto")
 
 A new repository appears by itself with its GitHub description ("English | Türkçe" fills both languages). To curate it,
-edit its entry in tools/projects.json and remove "auto".
+edit its entry in tools/projects.json and remove "auto". Layout follows group and list order;
+legacy "star" coordinates are no longer needed. The cover embeds the text-free tools/eclipse.jpg.
 """
 import json
 import os
@@ -15,6 +16,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from base64 import b64encode
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -24,37 +26,25 @@ ROOT = Path(__file__).resolve().parents[1]
 USER = 'yigityildiz0'
 GH = f'https://github.com/{USER}/'
 API = 'https://api.github.com/'
-FONT = json.loads((ROOT / 'tools/font/archivo.json').read_text('utf-8'))
-W, H = 1000, 430      # the map itself is the part right of x = 440
-LABEL = 17
+FONT = json.loads((ROOT / 'tools/font/rubik.json').read_text('utf-8'))
+PHOTO = b64encode((ROOT / 'tools/eclipse.jpg').read_bytes()).decode('ascii')
+W = 1080
 
 THEMES = {
-    'light': dict(bg='#EEF2FF', fg='#17203B', sub='#4A5475', line='#17203B', ai='#2F55D4', notes='#7A3FC0', other='#A8500F'),
-    'dark': dict(bg='#141B36', fg='#F3F5FF', sub='#B4BDDC', line='#C9D3FF', ai='#8FB0FF', notes='#CFA9FF', other='#FFBE73'),
+    'dark': dict(bg='#15110F', surface='#1D1815', raised='#2C231E', fg='#F6EFE4', sub='#E6DDD0',
+                 muted='#BCB1A6', ai='#FF6A2B', notes='#38C6B4', other='#B9A4FF'),
+    'light': dict(bg='#F6EFE4', surface='#FFFFFF', raised='#EDE4D8', fg='#15110F', sub='#443A33',
+                  muted='#6B625A', ai='#C04400', notes='#007B6F', other='#6848AB'),
 }
-# group: section title EN, TR, name on the map EN, TR, map position of that name
+ACCENTS = {group: THEMES['dark'][group] for group in ('ai', 'notes', 'other')}
+# Card section headings and short constellation names, English first.
 GROUPS = {
-    'ai': ('Work with several AI models', 'Birden çok yapay zekâ modeliyle çalış', 'AGENTS', 'AJANLAR', (478, 60)),
-    'notes': ('See inside your Obsidian vault', 'Obsidian kasanın içini gör', 'OBSIDIAN', 'OBSIDIAN', (872, 62)),
-    'other': ('Language, looks and Windows', 'Dil, görünüm ve Windows', 'EVERYDAY', 'GÜNLÜK', (880, 400)),
+    'ai': ('Work with several AI models', 'Birden çok yapay zekâ modeliyle çalış', 'AI AGENTS', 'YAPAY ZEKÂ'),
+    'notes': ('See inside your Obsidian vault', 'Obsidian kasanın içini gör', 'OBSIDIAN', 'OBSIDIAN'),
+    'other': ('Language, looks and web', 'Dil, görünüm ve web', 'EVERYDAY', 'GÜNLÜK'),
 }
 GUESS = (('notes', {'obsidian', 'obsidian-plugin', 'pkm', 'second-brain'}),
          ('ai', {'claude-code', 'codex', 'ai-agents', 'llm', 'mcp', 'agent-skills', 'gemini', 'ai-tools'}))
-
-ICONS = {   # 48x36 line icons, stroke only
-    'gauge': '<path d="M6 30a18 18 0 1 1 36 0"/><path d="M24 30l9-11"/><circle cx="24" cy="30" r="2.5"/><path d="M10 30h4M34 30h4M24 12v4"/>',
-    'band': '<rect x="2" y="4" width="44" height="12" rx="6"/><rect x="2" y="4" width="28" height="12" rx="6"/><path d="M4 26h40M4 32h26"/>',
-    'office': '<rect x="3" y="20" width="42" height="5" rx="2"/><path d="M8 25v9M40 25v9"/><rect x="15" y="6" width="18" height="12" rx="2"/><path d="M24 18v2"/><circle cx="9" cy="10" r="4"/>',
-    'orchestra': '<circle cx="24" cy="6" r="4"/><circle cx="7" cy="30" r="4"/><circle cx="24" cy="30" r="4"/><circle cx="41" cy="30" r="4"/><path d="M22 10L9 26M24 10v16M26 10l13 16"/>',
-    'language': '<path d="M3 32L12 5l9 27M6.5 22h11"/><path d="M28 14h17M36.5 9v5M30 32c6-3 10-9 11-18M33 22c3 4 7 7 12 9"/>',
-    'utility': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M10 12l6 6-6 6M23 24h12"/>',
-    'orbit': '<circle cx="24" cy="18" r="6"/><ellipse cx="24" cy="18" rx="21" ry="8" transform="rotate(-20 24 18)"/><circle cx="41" cy="11" r="2.2"/>',
-    'web': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M2 11h44M8 7h1M14 7h1M10 18h12v10H10zM28 18h11M28 24h11"/>',
-    'bridge': '<path d="M2 28h44M8 28V12M40 28V12M2 22c3-2 5-6 6-10 6 13 26 13 32 0 1 4 3 8 6 10M18 21v7M24 22v6M30 21v7"/>',
-    'panel': '<rect x="2" y="2" width="44" height="32" rx="5"/><path d="M30 2v32M38 10v12M34 18l4 4 4-4"/>',
-    'pulse': '<path d="M2 18h10l5-12 9 26 7-17h12"/>',
-    'brain': '<path d="M22 4c-9-3-18 3-17 12-4 8 4 17 13 15 3-.6 4-3 4-6zM26 4c9-3 18 3 17 12 4 8-4 17-13 15-3-.6-4-3-4-6z"/><path d="M11 14h5l6 5M37 14h-5l-6 5M13 23h5M35 23h-5"/>',
-}
 
 
 def put(path, text):
@@ -63,47 +53,69 @@ def put(path, text):
     p.write_text(text.rstrip() + '\n', encoding='utf-8', newline='\n')
 
 
-def run(s, face, track=0):
-    """Outline of a line of text in font units, and its length. Outlines look the same everywhere and need no font."""
-    glyphs, kern, d, pen = FONT[face]['glyphs'], FONT[face]['kern'], '', 0
-    for a, b in zip(s, s[1:] + ' '):
-        adv, x, y, body = glyphs.get(a, glyphs['?'])
-        d += f'M{pen + x} {y}{body}' if body else ''
-        pen += adv + kern.get(a + b, 0) + track
-    return d, pen
+# Glyphs are Rubik 2.300 outlines in 1000 units/em, with Latin kerning.
+# Reuse each path within its SVG. No network fonts or machine-specific metrics.
+def width(s, size, face='text', track=0):
+    glyphs, kern = FONT[face]['glyphs'], FONT[face]['kern']
+    units = sum(glyphs.get(c, glyphs['?'])[0] + kern.get(s[i:i+2], 0) + track for i, c in enumerate(s))
+    return units * size / 1000
 
 
-def width(s, size, face='text'):
-    return run(s, face)[1] * size / 1000
-
-
-def text(x, y, s, size, fill, face='text', track=0, halo=None):
+def text(x, y, s, size, fill, face='text', track=0):
+    glyphs, kern = FONT[face]['glyphs'], FONT[face]['kern']
+    if any(c not in glyphs for c in s):
+        # Keep scripts outside the Latin subset readable in automatic descriptions.
+        return (f'<text x="{x:g}" y="{y:g}" fill="{fill}" font-family="Rubik,sans-serif" '
+                f'font-size="{size}" font-weight="{700 if face == "bold" else 400}" '
+                f'textLength="{width(s, size, face):g}" lengthAdjust="spacingAndGlyphs">{escape(s)}</text>')
     k = size / 1000
-    edge = f' stroke="{halo}" stroke-width="{5 / k:.0f}" stroke-linejoin="round" paint-order="stroke"' if halo else ''
-    return f'<path transform="translate({x:g} {y:g}) scale({k:g} {-k:g})" fill="{fill}"{edge} d="{run(s, face, track)[0]}"/>'
+    line = []
+    pen = 0
+    for i, c in enumerate(s):
+        advance, path = glyphs[c]
+        if path:
+            line.append(f'<use x="{pen}" xlink:href="#{face}{ord(c)}"/>')
+        pen += advance + kern.get(s[i:i+2], 0) + track
+    return f'<g transform="translate({x:g} {y:g}) scale({k:g} {-k:g})" fill="{fill}">{"".join(line)}</g>'
 
 
-def wrap(s, limit, size):
-    lines = ['']
+def fit(s, limit, size, face='text'):
+    """Ellipsize on a measured glyph boundary, keeping the full string in the alt text."""
+    if width(s, size, face) <= limit:
+        return s
+    s = s[:int(limit / size * 6)]
+    while s and width(s.rstrip() + '…', size, face) > limit:
+        s = s[:-1]
+    return s.rstrip() + '…'
+
+
+def wrap(s, limit, size, count=3):
+    lines, line = [], ''
     for word in s.split():
-        if width(f'{lines[-1]} {word}'.strip(), size) > limit:
-            lines.append('')
-        lines[-1] = f'{lines[-1]} {word}'.strip()
-    return lines
+        candidate = f'{line} {word}'.strip()
+        if width(candidate, size) > limit:
+            if len(lines) == count - 1 or not line:
+                return lines + [fit(candidate, limit, size)]
+            lines.append(line)
+            line = fit(word, limit, size)
+        else:
+            line = candidate
+    return lines + [line]
 
 
-def svg(w, h, title, body, css=''):
-    style = f'<style>{css}</style>' if css else ''
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" '
-            f'aria-labelledby="t"><title id="t">{escape(title)}</title>{style}{body}</svg>')
+def svg(w, h, title, body):
+    ids = sorted(set(re.findall(r'xlink:href="#(text|bold)(\d+)"', body)))
+    defs = ''.join(f'<path id="{face}{n}" d="{FONT[face]["glyphs"][chr(int(n))][1]}"/>' for face, n in ids)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
+            f'width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t">'
+            f'<title id="t">{escape(title)}</title><defs>{defs}'
+            f'<clipPath id="frame"><rect width="{w}" height="{h}" rx="30"/></clipPath></defs>'
+            f'<g clip-path="url(#frame)">{body}</g></svg>')
 
 
-def star(x, y, r, color, cls=''):
-    """Four-pointed star around a solid core."""
-    q = r * 0.2
-    pts = ' '.join(f'{x + a:.1f},{y + b:.1f}' for a, b in
-                   ((0, -r), (q, -q), (r, 0), (q, q), (0, r), (-q, q), (-r, 0), (-q, -q)))
-    return f'<g{cls}><polygon points="{pts}" fill="{color}"/><circle cx="{x}" cy="{y}" r="{r * 0.36:.1f}" fill="{color}"/></g>'
+def star(x, y, r, color):
+    return (f'<path transform="translate({x:g} {y:g}) scale({r/16:g})" fill="{color}" '
+            'd="M0-16C2-4 4-2 16 0 4 2 2 4 0 16-2 4-4 2-16 0-4-2-2-4 0-16Z"/>')
 
 
 # ---------------------------------------------------------------- data
@@ -128,8 +140,15 @@ def dump(path, data):
 
 def sync(projects):
     """Public, own, active repositories only (this endpoint never lists private ones)."""
-    live = [r for r in api(f'users/{USER}/repos?per_page=100') or []
-            if not r['private'] and not r['fork'] and not r['archived'] and r['name'] != USER]
+    live, page = [], 1
+    while True:
+        batch = api(f'users/{USER}/repos?per_page=100&page={page}')
+        if batch is None:
+            raise SystemExit('Could not read the repository list; nothing changed.')
+        live.extend(r for r in batch if not r['private'] and not r['fork'] and not r['archived'] and r['name'] != USER)
+        if len(batch) < 100:
+            break
+        page += 1
     if not live:
         raise SystemExit('GitHub returned no repositories; nothing changed.')
     facts = {}
@@ -140,7 +159,7 @@ def sync(projects):
         if p and not p.get('auto'):
             continue
         en, _, tr = (r['description'] or 'New project; its README explains it. | Yeni proje; ayrıntılar README dosyasında.').partition(' | ')
-        new = {'repo': r['name'], 'title': ' '.join(w[:1].upper() + w[1:] for w in r['name'].split('-')),
+        new = {'repo': r['name'], 'title': ' '.join(w[:1].upper() + w[1:] for w in r['name'].split('-')).strip() or r['name'],
                'group': next((g for g, tags in GUESS if tags & set(r['topics'])), 'other'),
                'desc': {'en': en.strip(), 'tr': (tr or en).strip()}, 'auto': True}
         p.update(new) if p else projects.append(new)
@@ -149,128 +168,185 @@ def sync(projects):
     return facts
 
 
+# ---------------------------------------------------------------- cover
+
+TAGLINE = {
+    'en': ('Yıldız means star in Turkish.', 'These are mine.'),
+    'tr': ('Soyadım Yıldız.', 'Bunlar da benim yıldızlarım.'),
+}
+
+
+def cover(lang, theme, narrow=False):
+    """One text-free panorama. Crop around the eclipse on a phone."""
+    t = THEMES[theme]
+    w, h = (500, 474) if narrow else (W, 360)
+    x, y, size = (28, 338, 62) if narrow else (52, 184, 82)
+    photo_x, photo_w = (-400, 900) if narrow else (0, W)
+    out = (f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>'
+           f'<image x="{photo_x}" width="{photo_w}" height="{photo_w//3}" xlink:href="data:image/jpeg;base64,{PHOTO}"/>')
+    if theme == 'light':
+        # A circular edge echoes the silhouette of the eclipse.
+        edge = ('M0 241Q250 320 500 241V474H0Z' if narrow
+                else 'M0 0H560Q443 180 560 360H0Z')
+        out += f'<path d="{edge}" fill="{t["bg"]}"/>'
+    elif narrow:
+        out += ('<linearGradient id="fade" x2="0" y2="1">'
+                '<stop offset="68%" stop-color="#15110F" stop-opacity="0"/>'
+                '<stop offset="98%" stop-color="#15110F"/></linearGradient>'
+                '<rect width="500" height="300" fill="url(#fade)"/>')
+    # The small-size Sade Pusula mark uses the wider Y cutout.
+    mark = THEMES['dark']['fg'] if narrow else t['fg']
+    out += (f'<g transform="translate({x-2} {24 if narrow else 37}) scale(.044)">'
+            '<path d="M500,40 L600,350 L500,470 L400,350Z" fill="#FF6A2B"/>'
+            '<path d="M500,760 L548,566 L752,288 L692,408 L960,500 L676,580 L740,740 L574,680 '
+            f'L500,960 L426,680 L260,740 L324,580 L40,500 L308,408 L248,288 L452,566Z" fill="{mark}"/></g>')
+    a, b = TAGLINE[lang]
+    out += text(x-2, y, 'Yiğit Yıldız', size, t['fg'], 'bold', -25)
+    out += text(x, y + (55 if narrow else 65), a, 25, t['sub'])
+    out += text(x, y + (89 if narrow else 101), b, 26, t['ai'], 'bold')
+    return svg(w, h, f'Yiğit Yıldız. {a} {b}', out)
+
+
 # ---------------------------------------------------------------- star map
 
-def label_box(x, y, title, side):
-    w = width(title, LABEL)
-    return (x + 15, y - 12, x + 15 + w, y + 10) if side == 'r' else (x - 15 - w, y - 12, x - 15, y + 10)
-
-
-def hits(a, b, pad=4):
-    return a[0] < b[2] + pad and b[0] < a[2] + pad and a[1] < b[3] + pad and b[1] < a[3] + pad
-
-
-def place(projects):
-    """Fixed stars stay where they are; a star without a position takes the free spot nearest to its constellation."""
-    boxes = [(x - 4, y - 14, x + width(max(n[2:4], key=len), 12, 'bold') + 24, y + 4) for *n, (x, y) in GROUPS.values()]
-    for p in sorted(projects, key=lambda p: 'star' not in p):
-        body = lambda x, y: (x - 13, y - 13, x + 13, y + 13)
-        if 'star' in p:
-            x, y = p['star']
-            tries = [(x, y)]
-        else:
-            own = [q['star'] for q in projects if q['group'] == p['group'] and 'star' in q] or [(720, 215)]
-            cx, cy = sum(s[0] for s in own) / len(own), sum(s[1] for s in own) / len(own)
-            tries = sorted(((x, y) for x in range(470, 981, 15) for y in range(40, 401, 15)),
-                           key=lambda s: (s[0] - cx) ** 2 + (s[1] - cy) ** 2)
-        for x, y in tries:
-            side = next((s for s in 'rl' if 440 < label_box(x, y, p['title'], s)[0] and label_box(x, y, p['title'], s)[2] < W - 14
-                         and not any(hits(b, c) for b in (body(x, y), label_box(x, y, p['title'], s)) for c in boxes)), None)
-            if side:
-                p['star'], p['_side'] = [x, y], side
-                boxes += [body(x, y), label_box(x, y, p['title'], side)]
-                break
-        else:
-            if 'star' in p:
-                raise SystemExit(f"{p['title']}: its star or label collides on the map; move it in projects.json")
-            print('no room on the map for', p['title'])
-
-
-def links(points):
-    """Shortest tree through the stars of one constellation."""
-    done, rest, out = points[:1], points[1:], []
-    while rest:
-        a, b = min(((a, b) for a in done for b in rest), key=lambda e: (e[0][0] - e[1][0]) ** 2 + (e[0][1] - e[1][1]) ** 2)
-        out.append((a, b)); done.append(b); rest.remove(b)
-    return out
-
-
-def sky(theme, cx, cy, radii):
-    t = THEMES[theme]
-    rings = ''.join(f'<circle cx="{cx}" cy="{cy}" r="{r}"/>' for r in radii)
-    return f'<g fill="none" stroke="{t["line"]}" stroke-opacity=".13">{rings}</g>'
-
-
-def hero(lang, theme, projects, facts, narrow=False):
-    """Wide: text left, map right. Narrow (phones): text on top, map below."""
-    tr, t, rnd = lang == 'tr', THEMES[theme], random.Random(11)
-    cx, cy, today = 720, 215, datetime.now(timezone.utc).date()
-    w, h, dx, dy = (560, 696, -440, 220) if narrow else (W, H, 0, 0)
-    spokes = ''.join(f'<path d="M{cx} {cy}V{cy - 420}" transform="rotate({a} {cx} {cy})"/>' for a in range(0, 360, 30))
-    tick = 2 * 3.14159265 * 262 / 72
-    dust = ''.join(f'<circle cx="{rnd.randint(440, 990)}" cy="{rnd.randint(12, 418)}" r="{rnd.choice((.8, 1, 1.4))}"/>' for _ in range(70))
-    out = (f'<clipPath id="c"><rect width="{w}" height="{h}" rx="22"/></clipPath><g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="{t["bg"]}"/>'
-           + f'<clipPath id="m"><rect x="430" width="{W - 430}" height="{H}"/></clipPath><g transform="translate({dx} {dy})" clip-path="url(#m)">'
-           + sky(theme, cx, cy, (88, 175, 262, 349, 436))
-           + f'<g stroke="{t["line"]}" stroke-opacity=".09">{spokes}</g>'
-           + f'<circle class="ring" cx="{cx}" cy="{cy}" r="262" fill="none" stroke="{t["line"]}" stroke-opacity=".38" stroke-width="7" stroke-dasharray="1.3 {tick - 1.3:.3f}"/>'
-           + f'<g fill="{t["line"]}" opacity=".32">{dust}</g>')
-    for g, (_, _, en, trn, (x, y)) in GROUPS.items():
-        pts = [tuple(p['star']) for p in projects if p['group'] == g and 'star' in p]
-        out += f'<g stroke="{t[g]}" stroke-opacity=".6" stroke-width="1.4">' + ''.join(f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}"/>' for a, b in links(pts)) + '</g>'
-        out += text(x, y, trn if tr else en, 12, t[g], 'bold', 180, t['bg'])
-    for n, p in enumerate(p for p in projects if 'star' in p):
-        x, y = p['star']
+def constellation(group, items, left, top, span, height, t, facts, today, narrow):
+    """One lane per group. Each project owns a row, so adding a star never displaces a label."""
+    color = t[group]
+    size = 23 if narrow else 20
+    # (position within lane, label on left). Links pass through the gaps between rows.
+    patterns = {
+        'ai': [(0.31, False), (0.06, False), (0.25, False), (0.84, True)],
+        'notes': [(0.10, False), (0.85, True)],
+        'other': [(0.23, False), (0.78, True), (0.39, False)],
+    }
+    points, labels = [], []
+    for i, p in enumerate(items):
+        fraction, before = patterns[group][i % len(patterns[group])]
+        gap = 24
+        name = fit(p['title'], span - gap - 20, size)
+        length = width(name, size)
+        x = left + round(span * fraction)
+        x = max(x, left + length + gap) if before else min(x, left + span - gap - length)
+        y = top + (height / 2 if len(items) == 1 else i * height / (len(items) - 1))
+        points.append((x, y))
         pushed = facts.get(p.get('repo'), {}).get('pushed')
         age = (today - datetime.fromisoformat(pushed).date()).days if pushed else 30
-        out += star(x, y, 13 if age <= 14 else 10 if age <= 60 else 7.5, t[p['group']], f' class="s" style="animation-delay:-{n * 1.7:.1f}s"')
-        out += text(label_box(x, y, p['title'], p['_side'])[0], y + 5.5, p['title'], LABEL, t['fg'], halo=t['bg'])
-    out += '</g>'
+        r = 18 if age <= 14 else 12 if age <= 60 else 8
+        labels.append(f'<circle cx="{x:g}" cy="{y:g}" r="{r*1.6:g}" fill="url(#{group})"/>'
+                      + star(x, y, r, color)
+                      + text(x - gap - length if before else x + gap, y + size * .34, name, size, t['fg']))
+    links = []
+    for (x1, y1), (x2, y2) in zip(points, points[1:]):
+        # Keep the diagonal away from the type even when two stars are far apart.
+        dx, dy = x2-x1, y2-y1
+        if abs(dx) > dy * 1.25:
+            reach = min(dy*.46, 34)
+            links.append(f'M{x1:g} {y1:g}C{x1:g} {y1+reach:g} {x2:g} {y2-reach:g} {x2:g} {y2:g}')
+        else:
+            links.append(f'M{x1:g} {y1:g}L{x2:g} {y2:g}')
+    edges = ''.join(links)
+    return (f'<path d="{edges}" fill="none" stroke="{color}" stroke-width="2" opacity=".55"/>'
+            + ''.join(labels))
 
-    lines = ('Soyadım Yıldız.', 'Bunlar da benim yıldızlarım.') if tr else ('Yıldız means star in Turkish.', 'These are mine.')
-    sub = ('Yapay zekâ, notlar ve günlük', 'işler için açık araçlar.') if tr else ('Open tools for AI, notes', 'and everyday work.')
-    legend = 'Büyük yıldız: yeni güncellendi' if tr else 'Bigger star: updated recently'
-    if narrow:
-        texts = [(32, 88, 'Yiğit Yıldız', 82, t['fg'], 'bold', -28), (34, 138, lines[0], 25, t['fg'], 'bold'), (34, 169, lines[1], 25, t['fg'], 'bold'),
-                 (34, 204, ' '.join(sub), 20, t['sub']), (78, 672, legend, 18, t['sub'])]
+
+def star_map(lang, theme, projects, facts, narrow=False):
+    tr, t = lang == 'tr', THEMES[theme]
+    today = datetime.now(timezone.utc).date()
+    title = 'Proje haritası' if tr else 'Project map'
+    legend = 'Büyük yıldız · Son 14 günde güncellendi' if tr else 'Large star · Updated in the past 14 days'
+    groups = {g: [p for p in projects if p['group'] == g] for g in GROUPS}
+    groups = {g: items for g, items in groups.items() if items}
+    rows = max(4, max(map(len, groups.values()), default=0))
+    w = 500 if narrow else W
+    step = 66 if narrow else 56
+    h = 128 + sum(68 + step * len(items) for items in groups.values()) if narrow else 220 + step * (rows-1)
+    rnd = random.Random(11)
+    sky = ''.join(f'<circle cx="{rnd.randrange(w)}" cy="{rnd.randrange(82,h)}" r="{rnd.choice((.6,1,1.4))}"/>'
+                  for _ in range(w*h//2500))
+    out = (f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>'
+           f'<g fill="{t["fg"]}" opacity=".18">{sky}</g>'
+           + text(30 if narrow else 42, 54, title, 32, t['fg'], 'bold', -15))
+    lx, ly = (39, 91) if narrow else (w - 100 - width(legend, 17), 44)
+    out += star(lx, ly, 8, t['muted']) + star(lx+23, ly, 14, t['muted'])
+    out += text(lx+46, ly+6, legend, 19 if narrow else 17, t['muted'])
+
+    top = 154 if narrow else 119
+    for j, (group, items) in enumerate(groups.items()):
+        left, span = (34, 430) if narrow else [(44, 354), (435, 265), (747, 290)][j]
+        color = t[group]
+        heading = GROUPS[group][2 + tr]
+        out += (f'<radialGradient id="{group}"><stop stop-color="{color}" stop-opacity=".48"/>'
+                f'<stop offset="1" stop-color="{color}" stop-opacity="0"/></radialGradient>'
+                f'<ellipse cx="{left+span//2}" cy="{top+100}" rx="{span*.78:g}" ry="220" '
+                f'fill="url(#{group})" opacity=".15"/>')
+        out += text(left, top, heading, 18 if narrow else 16, color, 'bold', 105)
+        height = ((len(items) if narrow else rows) - 1) * step
+        inset = 0 if narrow or len(items) >= rows else (rows-len(items))*16
+        out += constellation(group, items, left, top+53+inset, span, height-2*inset, t, facts, today, narrow)
+        if narrow:
+            top += 68 + step * len(items)
+    return svg(w, h, title + ' · ' + ', '.join(p['title'] for p in projects), out)
+
+
+# ---------------------------------------------------------------- project cards
+
+def emblem(p, theme):
+    """Two-tone silhouettes on a recessed tile, with a repository motif for new entries."""
+    t, accent = THEMES[theme], ACCENTS[p['group']]
+    ink = t['fg']
+    # Coordinates in a 48 by 48 square. The first layer is the group color.
+    shapes = {
+        'orchestra': ('M24 4 36 16 24 28 12 16Z M5 31h10v10H5z M33 31h10v10H33z',
+                      'M24 29 31 36 24 43 17 36Z M8 28v-8h4v8z M36 28v-8h4v8z'),
+        'band': ('M9 6H39A5 5 0 0 1 39 16H9A5 5 0 0 1 9 6 M9 20H28A5 5 0 0 1 28 30H9A5 5 0 0 1 9 20',
+                 'M9 34H18A5 5 0 0 1 18 44H9A5 5 0 0 1 9 34 M40 19a6 6 0 1 0 .01 0'),
+        'office': ('M10 6h28v22H10z M15 11v12h18V11Z M18 14h4v4h-4z M26 14h4v4h-4z',
+                   'M4 31h40v5h-5v7h-5v-7H14v7H9v-7H4z'),
+        'bridge': ('M3 30V24Q24-3 45 24v6Q24 5 3 30 M9 24h5v12H9z M34 24h5v12h-5z',
+                   'M3 34H45V39H3Z M17 32a7 7 0 0 1 14 0Z'),
+        'brain': ('M22 3Q10 3 10 14Q0 20 7 30Q6 41 22 44V29L13 23 16 19 22 23Z',
+                  'M26 3Q38 3 38 14Q48 20 41 30Q42 41 26 44V29L35 23 32 19 26 23Z'),
+        'pulse': ('M2 23h10l6-17 10 29 5-12h13v5H36L28 46 18 19 15 28H2Z',
+                  'M37 4a6 6 0 1 0 .01 0'),
+        'language': ('M3 39 16 8H23L35 39H28L25 31H13L10 39Z M15 26H23L19 16Z',
+                     'M32 6H44V12L38 21H33L37 12H32Z'),
+        'web': ('M4 14Q4 7 11 7H37Q44 7 44 14V17H4Z M10 10v4h4v-4Z M18 10v4h4v-4Z',
+                'M4 21h17v20H11Q4 41 4 34Z M25 21h19v8H25Z M25 33h19q0 8-7 8H25Z'),
+    }
+    name = p.get('icon')
+    if name == 'orbit':
+        paths = (f'<circle cx="24" cy="24" r="12" fill="{accent}"/>'
+                 f'<ellipse cx="24" cy="24" rx="23" ry="8" transform="rotate(-32 24 24)" '
+                 f'fill="none" stroke="{ink}" stroke-width="3"/>' + star(11, 8, 7, ink))
+    elif name in shapes:
+        a, b = shapes[name]
+        paths = f'<path fill="{accent}" fill-rule="evenodd" d="{a}"/><path fill="{ink}" d="{b}"/>'
     else:
-        texts = [(40, 118, 'Yiğit', 86, t['fg'], 'bold', -28), (40, 200, 'Yıldız', 86, t['fg'], 'bold', -28),
-                 *((43, 250 + 28 * k, s, 22, t['fg'], 'bold') for k, s in enumerate(lines)),
-                 *((43, 316 + 24 * k, s, 18, t['sub']) for k, s in enumerate(sub)), (84, 395, legend, 14, t['sub'])]
-    for a in texts:
-        assert a[0] + width(a[2], a[3], a[5] if len(a) > 5 else 'text') < (w - 24 if narrow else 440), ('hero text too long', a[2])
-        out += text(*a)
-    ly = 666 if narrow else 390
-    out += star(44 if narrow else 50, ly, 5.5, t['sub']) + star(62 if narrow else 68, ly, 9, t['sub']) + '</g>'
-    css = ('.s{animation:t 7s ease-in-out infinite}@keyframes t{50%{opacity:.62}}'
-           f'.ring{{transform-origin:{cx}px {cy}px;animation:r 600s linear infinite}}@keyframes r{{to{{transform:rotate(360deg)}}}}'
-           '@media(prefers-reduced-motion:reduce){.s,.ring{animation:none}}')
-    names = ', '.join(p['title'] for p in projects)
-    return svg(w, h, ('Yiğit Yıldız. Projelerin yıldız haritası: ' if tr else 'Yiğit Yıldız. Star map of the projects: ') + names, out, css)
+        paths = (f'<path fill="{ink}" d="M2 24 14 12 18 16 10 24 18 32 14 36Z M46 24 34 12 30 16 38 24 30 32 34 36Z"/>'
+                 + star(24, 24, 11, accent))
+    return (f'<rect x="24" y="24" width="68" height="68" rx="21" fill="{t["raised"]}"/>'
+            f'<g transform="translate(34 34)">{paths}</g>')
 
 
 def card(p, lang, theme, facts):
-    t, f, h = THEMES[theme], facts.get(p.get('repo'), {}), 168
+    t, f = THEMES[theme], facts.get(p.get('repo'), {})
     color = t[p['group']]
-    kicker = ' · '.join(x for x in (f.get('language'), 'v' + f['version'].lstrip('v') if f.get('version') else None) if x) or p.get('kicker', '')
-    title = min(27, 27 * 300 / width(p['title'], 27, 'bold'))
-    size, lines = 16.5, wrap(p['desc'][lang], 432, 16.5)
-    if len(lines) > 2:      # a long automatic description; the full text stays in the alt text
-        size, lines = 14.5, wrap(p['desc'][lang], 420, 14.5)
-        lines = lines[:2] if len(lines) == 2 else [lines[0], lines[1] + '…']
-    if p.get('icon'):
-        art = (f'<g transform="translate(376 26) scale(1.4)" fill="none" stroke="{color}" stroke-width="2.1" stroke-linecap="round" '
-               f'stroke-linejoin="round">{ICONS[p["icon"]]}</g>')
-    else:       # no icon yet: a small constellation drawn from the name
-        rnd = random.Random(p['title'])
-        pts = [(374 + 13 * c + rnd.randint(0, 6), 28 + rnd.randint(0, 46)) for c in range(6)]
-        art = (f'<g stroke="{color}" stroke-width="1.8">' + ''.join(f'<path d="M{a[0]} {a[1]}L{b[0]} {b[1]}"/>' for a, b in links(pts)) + '</g>'
-               + ''.join(star(x, y, 7, color) for x, y in pts))
-    body = (f'<clipPath id="c"><rect width="480" height="{h}" rx="16"/></clipPath><g clip-path="url(#c)"><rect width="480" height="{h}" fill="{t["bg"]}"/>'
-            + sky(theme, 410, 51, (84, 128, 172)) + art + star(33, 36, 9, color) + text(50, 41, kicker, 15, color)
-            + text(24, 85, p['title'], title, t['fg'], 'bold', -10)
-            + ''.join(text(24, 122 + 23 * k, s, size, t['sub']) for k, s in enumerate(lines)) + '</g>')
-    return svg(480, h, p['title'], body)
+    kicker = ' · '.join(x for x in (f.get('language'), 'v' + f['version'].lstrip('v') if f.get('version') else None) if x)
+    kicker = kicker or p.get('kicker') or ('Depo' if lang == 'tr' else 'Repository')
+    size = max(22, min(28, 300 / max(.01, width(p['title'], 1, 'bold'))))
+    name = fit(p['title'], 300, size, 'bold')
+    lines = wrap(p['desc'][lang], 426, 18.5)
+    body = (f'<rect width="480" height="198" fill="{t["surface"]}"/>'
+            f'<radialGradient id="shade"><stop stop-color="{ACCENTS[p["group"]]}" stop-opacity=".09"/>'
+            f'<stop offset="1" stop-color="{ACCENTS[p["group"]]}" stop-opacity="0"/></radialGradient>'
+            '<ellipse cx="36" cy="0" rx="252" ry="149" fill="url(#shade)"/>'
+            + emblem(p, theme)
+            + text(110, 55, name, size, t['fg'], 'bold', -12)
+            + text(111, 81, fit(kicker, 305, 16), 16, color)
+            + f'<path d="M434 48l16-16m-14 0h14v14" stroke="{t["muted"]}" stroke-width="3.3" '
+              'stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+            + ''.join(text(26, 123 + 25*i, s, 18.5, t['sub']) for i, s in enumerate(lines)))
+    return svg(480, 198, p['title'] + ' · ' + p['desc'][lang], body)
 
 
 # ---------------------------------------------------------------- README
@@ -315,9 +391,9 @@ TEXT = {
 
 def picture(base, alt, w, narrow=False):
     small = ''.join(f'<source media="(max-width: 600px){m}" srcset="{base}-narrow-{v}.svg">'
-                    for m, v in ((' and (prefers-color-scheme: dark)', 'dark'), ('', 'light'))) if narrow else ''
-    return (f'<picture>{small}<source media="(prefers-color-scheme: dark)" srcset="{base}-dark.svg">'
-            f'<img src="{base}-light.svg" width="{w}" alt="{escape(alt)}"></picture>')
+                    for m, v in ((' and (prefers-color-scheme: light)', 'light'), ('', 'dark'))) if narrow else ''
+    return (f'<picture>{small}<source media="(prefers-color-scheme: light)" srcset="{base}-light.svg">'
+            f'<img src="{base}-dark.svg" width="{w}" alt="{escape(alt)}"></picture>')
 
 
 def url(p, lang):
@@ -326,11 +402,16 @@ def url(p, lang):
 
 def readme(lang, projects):
     t = TEXT[lang]
-    out = [picture(f'assets/map/{lang}', 'Yiğit Yıldız', W, narrow=True), t['switch'], t['about'], t['nav'], t['projects']]
+    titles = ', '.join(p['title'] for p in projects)
+    out = [picture(f'assets/cover/{lang}', 'Yiğit Yıldız. ' + ' '.join(TAGLINE[lang]), W, narrow=True),
+           t['switch'], t['about'], t['nav'],
+           picture(f'assets/map/{lang}', ('Proje haritası' if lang == 'tr' else 'Project map') + ' · ' + titles, W, narrow=True),
+           t['projects']]
     for g, names in GROUPS.items():
         cards = '\n'.join(f'<a href="{url(p, lang)}">{picture("assets/cards/" + p["key"] + "-" + lang, p["title"] + ": " + p["desc"][lang], 415)}</a>'
                           for p in projects if p['group'] == g)
-        out += ['### ' + names[lang == 'tr'], f'<p>\n{cards}\n</p>']
+        if cards:
+            out += ['### ' + names[lang == 'tr'], f'<p>\n{cards}\n</p>']
     out += [t['fit'], t['fit_note'], DIAGRAM.format(**t['diagram']), t['install']]
     rows = [f"| **{p['title']}** | {p.get('works', {}).get(lang, '')} | {p['install'][lang] if 'install' in p else t['see'].format(url=url(p, lang))} |"
             for p in projects if p.get('repo')]
@@ -340,25 +421,54 @@ def readme(lang, projects):
     return '\n\n'.join(out)
 
 
+def preview(projects):
+    """A file:// preview with the same project order and break point as the README."""
+    def panel(folder, label):
+        return (f'<picture><source media="(max-width:600px)" srcset="assets/{folder}/tr-narrow-dark.svg">'
+                f'<img src="assets/{folder}/tr-dark.svg" alt="{label}"></picture>')
+
+    page = ['''<!doctype html>
+<html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yiğit Yıldız · Projeler</title>
+<style>
+body{margin:0 auto;padding:clamp(12px,3vw,36px);max-width:960px;background:#0d1117;color:#f6efe4;font:18px Rubik,Arial,sans-serif}
+img,picture{display:block;width:100%}picture+picture{margin-top:16px}
+h2{margin:32px 0 14px;font-size:1.2em}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){section{grid-template-columns:minmax(0,1fr)}h2{font-size:1em}}
+</style><main>''', panel('cover', 'Yiğit Yıldız'), panel('map', 'Proje haritası')]
+    for g, names in GROUPS.items():
+        cards = [f'<a href="{escape(url(p, "tr"))}"><img src="assets/cards/{p["key"]}-tr-dark.svg" '
+                 f'alt="{escape(p["title"])}"></a>' for p in projects if p['group'] == g]
+        if cards:
+            page.extend([f'<h2>{names[1]}</h2><section>', *cards, '</section>'])
+    return '\n'.join(page + ['</main></html>'])
+
+
 def main():
     projects = json.loads((ROOT / 'tools/projects.json').read_text('utf-8'))
     facts = sync(projects) if '--sync' in sys.argv else json.loads((ROOT / 'tools/repos.json').read_text('utf-8'))
-    place(projects)
-    dump('tools/projects.json', [{k: v for k, v in p.items() if k != '_side'} for p in projects])
+    if '--sync' in sys.argv:
+        dump('tools/projects.json', projects)
     shown = [p for p in projects if p.get('url') or p['repo'] in facts]      # a deleted or private repository leaves the page
+    repos = {name.casefold() for name in facts}
     for p in shown:
         p['key'] = p.get('repo') or p['icon']
+        while p.get('url') and p['key'].casefold() in repos:
+            p['key'] = 'site-' + p['key']
         for lang in TEXT:
             for theme in THEMES:
                 put(f"assets/cards/{p['key']}-{lang}-{theme}.svg", card(p, lang, theme, facts))
     for lang in TEXT:
         for theme in THEMES:
-            put(f'assets/map/{lang}-{theme}.svg', hero(lang, theme, shown, facts))
-            put(f'assets/map/{lang}-narrow-{theme}.svg', hero(lang, theme, shown, facts, narrow=True))
+            for narrow in (False, True):
+                key = lang + ('-narrow' if narrow else '') + '-' + theme
+                put(f'assets/cover/{key}.svg', cover(lang, theme, narrow))
+                put(f'assets/map/{key}.svg', star_map(lang, theme, shown, facts, narrow))
+    put('onizleme.html', preview(shown))
     put('README.md', '<a id="english"></a>\n\n' + readme('en', shown) + '\n\n---\n\n<a id="turkce"></a>\n\n' + readme('tr', shown))
 
-    used = set(re.findall(r'assets/[\w/.-]+', (ROOT / 'README.md').read_text('utf-8')))
-    have = {p.relative_to(ROOT).as_posix(): p for d in ('map', 'cards') for p in (ROOT / 'assets' / d).glob('*.svg')}
+    used = set(re.findall(r'(?:src|srcset)="(assets/[\w/.-]+\.svg)"', (ROOT / 'README.md').read_text('utf-8')))
+    have = {p.relative_to(ROOT).as_posix(): p for d in ('cover', 'map', 'cards') for p in (ROOT / 'assets' / d).glob('*.svg')}
     for name, p in have.items():
         ElementTree.fromstring(p.read_bytes())
         if name not in used:

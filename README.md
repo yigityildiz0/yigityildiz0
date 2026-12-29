@@ -1,6 +1,6 @@
 <a id="english"></a>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/map/en-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/map/en-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/map/en-dark.svg"><img src="assets/map/en-light.svg" width="1000" alt="Yiğit Yıldız"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/cover/en-narrow-light.svg"><source media="(max-width: 600px)" srcset="assets/cover/en-narrow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/cover/en-light.svg"><img src="assets/cover/en-dark.svg" width="1080" alt="Yiğit Yıldız. Yıldız means star in Turkish. These are mine."></picture>
 
 **English** · [Türkçe](#turkce)
 
@@ -8,30 +8,32 @@ I'm a final-year physiotherapy student in Istanbul who also builds software. I u
 
 [Projects](#projects) · [How they fit together](#how-they-fit-together) · [Install](#install) · [iamyigit.com](https://iamyigit.com)
 
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/map/en-narrow-light.svg"><source media="(max-width: 600px)" srcset="assets/map/en-narrow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/map/en-light.svg"><img src="assets/map/en-dark.svg" width="1080" alt="Project map · Orkestra, Claude Usage Band, Claude Pixel Office, Mindscape, Agent Pulse, Türkçe Usta, Yörünge, X Köprüsü, iamyigit.com"></picture>
+
 ## Projects
 
 ### Work with several AI models
 
 <p>
-<a href="https://github.com/yigityildiz0/orkestra"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orkestra-en-dark.svg"><img src="assets/cards/orkestra-en-light.svg" width="415" alt="Orkestra: Sends each task to a model and effort that can do it well without draining your limits."></picture></a>
-<a href="https://github.com/yigityildiz0/claude-usage-band"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-usage-band-en-dark.svg"><img src="assets/cards/claude-usage-band-en-light.svg" width="415" alt="Claude Usage Band: Keeps your limits, the run-out forecast and context use above the Claude Code prompt."></picture></a>
-<a href="https://github.com/yigityildiz0/claude-pixel-office"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-pixel-office-en-dark.svg"><img src="assets/cards/claude-pixel-office-en-light.svg" width="415" alt="Claude Pixel Office: A Claude Code mod that shows your chat at work as a live pixel-art office, with your agents at their desks."></picture></a>
-<a href="https://github.com/yigityildiz0/x-kopru"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/x-kopru-en-dark.svg"><img src="assets/cards/x-kopru-en-light.svg" width="415" alt="X Köprüsü: Lets your AI assistant use your own X account without the paid API; posts only with your approval."></picture></a>
+<a href="https://github.com/yigityildiz0/orkestra"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/orkestra-en-light.svg"><img src="assets/cards/orkestra-en-dark.svg" width="415" alt="Orkestra: Sends each task to a model and effort that can do it well without draining your limits."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-usage-band"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/claude-usage-band-en-light.svg"><img src="assets/cards/claude-usage-band-en-dark.svg" width="415" alt="Claude Usage Band: Keeps your limits, the run-out forecast and context use above the Claude Code prompt."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-pixel-office"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/claude-pixel-office-en-light.svg"><img src="assets/cards/claude-pixel-office-en-dark.svg" width="415" alt="Claude Pixel Office: A Claude Code mod that shows your chat at work as a live pixel-art office, with your agents at their desks."></picture></a>
+<a href="https://github.com/yigityildiz0/x-kopru"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/x-kopru-en-light.svg"><img src="assets/cards/x-kopru-en-dark.svg" width="415" alt="X Köprüsü: Lets your AI assistant use your own X account without the paid API; posts only with your approval."></picture></a>
 </p>
 
 ### See inside your Obsidian vault
 
 <p>
-<a href="https://github.com/yigityildiz0/obsidian-mindscape"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-mindscape-en-dark.svg"><img src="assets/cards/obsidian-mindscape-en-light.svg" width="415" alt="Mindscape: Turns your Obsidian vault into a 3D brain or galaxy you can fly through."></picture></a>
-<a href="https://github.com/yigityildiz0/obsidian-agent-pulse"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-agent-pulse-en-dark.svg"><img src="assets/cards/obsidian-agent-pulse-en-light.svg" width="415" alt="Agent Pulse: Shows which AI agent is reading or writing your Obsidian vault, live."></picture></a>
+<a href="https://github.com/yigityildiz0/obsidian-mindscape"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/obsidian-mindscape-en-light.svg"><img src="assets/cards/obsidian-mindscape-en-dark.svg" width="415" alt="Mindscape: Turns your Obsidian vault into a 3D brain or galaxy you can fly through."></picture></a>
+<a href="https://github.com/yigityildiz0/obsidian-agent-pulse"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/obsidian-agent-pulse-en-light.svg"><img src="assets/cards/obsidian-agent-pulse-en-dark.svg" width="415" alt="Agent Pulse: Shows which AI agent is reading or writing your Obsidian vault, live."></picture></a>
 </p>
 
-### Language, looks and Windows
+### Language, looks and web
 
 <p>
-<a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/turkce-usta-en-dark.svg"><img src="assets/cards/turkce-usta-en-light.svg" width="415" alt="Türkçe Usta: Skill that makes AI write natural Turkish that follows TDK spelling rules."></picture></a>
-<a href="https://github.com/yigityildiz0/yorunge-tema"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yorunge-tema-en-dark.svg"><img src="assets/cards/yorunge-tema-en-light.svg" width="415" alt="Yörünge: Claude Code theme: a sun, orbit rings and tiny crabs behind the chat."></picture></a>
-<a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/web-en-dark.svg"><img src="assets/cards/web-en-light.svg" width="415" alt="iamyigit.com: My website: literature search, a test guide and a gait lab for physiotherapy, plus small games."></picture></a>
+<a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/turkce-usta-en-light.svg"><img src="assets/cards/turkce-usta-en-dark.svg" width="415" alt="Türkçe Usta: Skill that makes AI write natural Turkish that follows TDK spelling rules."></picture></a>
+<a href="https://github.com/yigityildiz0/yorunge-tema"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/yorunge-tema-en-light.svg"><img src="assets/cards/yorunge-tema-en-dark.svg" width="415" alt="Yörünge: Claude Code theme: a sun, orbit rings and tiny crabs behind the chat."></picture></a>
+<a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/web-en-light.svg"><img src="assets/cards/web-en-dark.svg" width="415" alt="iamyigit.com: My website: literature search, a test guide and a gait lab for physiotherapy, plus small games."></picture></a>
 </p>
 
 ## How they fit together
@@ -80,7 +82,7 @@ Each repository states its license. Not affiliated with Anthropic, OpenAI, Googl
 
 <a id="turkce"></a>
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/map/tr-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/map/tr-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/map/tr-dark.svg"><img src="assets/map/tr-light.svg" width="1000" alt="Yiğit Yıldız"></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/cover/tr-narrow-light.svg"><source media="(max-width: 600px)" srcset="assets/cover/tr-narrow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/cover/tr-light.svg"><img src="assets/cover/tr-dark.svg" width="1080" alt="Yiğit Yıldız. Soyadım Yıldız. Bunlar da benim yıldızlarım."></picture>
 
 [English](#english) · **Türkçe**
 
@@ -88,30 +90,32 @@ Each repository states its license. Not affiliated with Anthropic, OpenAI, Googl
 
 [Projeler](#projeler) · [Birlikte nasıl çalışır](#birlikte-nasıl-çalışır) · [Kurulum](#kurulum) · [iamyigit.com](https://iamyigit.com)
 
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="assets/map/tr-narrow-light.svg"><source media="(max-width: 600px)" srcset="assets/map/tr-narrow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/map/tr-light.svg"><img src="assets/map/tr-dark.svg" width="1080" alt="Proje haritası · Orkestra, Claude Usage Band, Claude Pixel Office, Mindscape, Agent Pulse, Türkçe Usta, Yörünge, X Köprüsü, iamyigit.com"></picture>
+
 ## Projeler
 
 ### Birden çok yapay zekâ modeliyle çalış
 
 <p>
-<a href="https://github.com/yigityildiz0/orkestra#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/orkestra-tr-dark.svg"><img src="assets/cards/orkestra-tr-light.svg" width="415" alt="Orkestra: Her işi, limitini tüketmeden iyi yapabilecek modele ve efora gönderir."></picture></a>
-<a href="https://github.com/yigityildiz0/claude-usage-band#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-usage-band-tr-dark.svg"><img src="assets/cards/claude-usage-band-tr-light.svg" width="415" alt="Claude Usage Band: Limitleri, bitiş tahminini ve bağlam kullanımını Claude Code istem kutusunun üstünde tutar."></picture></a>
-<a href="https://github.com/yigityildiz0/claude-pixel-office#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/claude-pixel-office-tr-dark.svg"><img src="assets/cards/claude-pixel-office-tr-light.svg" width="415" alt="Claude Pixel Office: Sohbetindeki çalışmayı canlı bir piksel ofiste gösteren Claude Code modu; ajanların masalarında çalışır."></picture></a>
-<a href="https://github.com/yigityildiz0/x-kopru"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/x-kopru-tr-dark.svg"><img src="assets/cards/x-kopru-tr-light.svg" width="415" alt="X Köprüsü: Yapay zekâ asistanının ücretli API olmadan kendi X hesabını kullanmasını sağlar; yalnız onayınla gönderir."></picture></a>
+<a href="https://github.com/yigityildiz0/orkestra#turkce"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/orkestra-tr-light.svg"><img src="assets/cards/orkestra-tr-dark.svg" width="415" alt="Orkestra: Her işi, limitini tüketmeden iyi yapabilecek modele ve efora gönderir."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-usage-band#turkce"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/claude-usage-band-tr-light.svg"><img src="assets/cards/claude-usage-band-tr-dark.svg" width="415" alt="Claude Usage Band: Limitleri, bitiş tahminini ve bağlam kullanımını Claude Code istem kutusunun üstünde tutar."></picture></a>
+<a href="https://github.com/yigityildiz0/claude-pixel-office#turkce"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/claude-pixel-office-tr-light.svg"><img src="assets/cards/claude-pixel-office-tr-dark.svg" width="415" alt="Claude Pixel Office: Sohbetindeki çalışmayı canlı bir piksel ofiste gösteren Claude Code modu; ajanların masalarında çalışır."></picture></a>
+<a href="https://github.com/yigityildiz0/x-kopru"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/x-kopru-tr-light.svg"><img src="assets/cards/x-kopru-tr-dark.svg" width="415" alt="X Köprüsü: Yapay zekâ asistanının ücretli API olmadan kendi X hesabını kullanmasını sağlar; yalnız onayınla gönderir."></picture></a>
 </p>
 
 ### Obsidian kasanın içini gör
 
 <p>
-<a href="https://github.com/yigityildiz0/obsidian-mindscape#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-mindscape-tr-dark.svg"><img src="assets/cards/obsidian-mindscape-tr-light.svg" width="415" alt="Mindscape: Obsidian kasanı, içinde gezebileceğin üç boyutlu bir beyne ya da galaksiye çevirir."></picture></a>
-<a href="https://github.com/yigityildiz0/obsidian-agent-pulse#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/obsidian-agent-pulse-tr-dark.svg"><img src="assets/cards/obsidian-agent-pulse-tr-light.svg" width="415" alt="Agent Pulse: Hangi yapay zekâ ajanının Obsidian kasanı okuduğunu ya da yazdığını canlı gösterir."></picture></a>
+<a href="https://github.com/yigityildiz0/obsidian-mindscape#turkce"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/obsidian-mindscape-tr-light.svg"><img src="assets/cards/obsidian-mindscape-tr-dark.svg" width="415" alt="Mindscape: Obsidian kasanı, içinde gezebileceğin üç boyutlu bir beyne ya da galaksiye çevirir."></picture></a>
+<a href="https://github.com/yigityildiz0/obsidian-agent-pulse#turkce"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/obsidian-agent-pulse-tr-light.svg"><img src="assets/cards/obsidian-agent-pulse-tr-dark.svg" width="415" alt="Agent Pulse: Hangi yapay zekâ ajanının Obsidian kasanı okuduğunu ya da yazdığını canlı gösterir."></picture></a>
 </p>
 
-### Dil, görünüm ve Windows
+### Dil, görünüm ve web
 
 <p>
-<a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/turkce-usta-tr-dark.svg"><img src="assets/cards/turkce-usta-tr-light.svg" width="415" alt="Türkçe Usta: Yapay zekâya doğal ve TDK&#x27;ye uygun Türkçe yazdıran beceri."></picture></a>
-<a href="https://github.com/yigityildiz0/yorunge-tema#turkce"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/yorunge-tema-tr-dark.svg"><img src="assets/cards/yorunge-tema-tr-light.svg" width="415" alt="Yörünge: Claude Code teması: sohbetin arkasında güneş, yörünge halkaları ve minik yengeçler."></picture></a>
-<a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/web-tr-dark.svg"><img src="assets/cards/web-tr-light.svg" width="415" alt="iamyigit.com: Web sitem: fizyoterapi için literatür arama, test rehberi ve yürüyüş laboratuvarı, bir de küçük oyunlar."></picture></a>
+<a href="https://github.com/yigityildiz0/turkce-usta"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/turkce-usta-tr-light.svg"><img src="assets/cards/turkce-usta-tr-dark.svg" width="415" alt="Türkçe Usta: Yapay zekâya doğal ve TDK&#x27;ye uygun Türkçe yazdıran beceri."></picture></a>
+<a href="https://github.com/yigityildiz0/yorunge-tema#turkce"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/yorunge-tema-tr-light.svg"><img src="assets/cards/yorunge-tema-tr-dark.svg" width="415" alt="Yörünge: Claude Code teması: sohbetin arkasında güneş, yörünge halkaları ve minik yengeçler."></picture></a>
+<a href="https://iamyigit.com"><picture><source media="(prefers-color-scheme: light)" srcset="assets/cards/web-tr-light.svg"><img src="assets/cards/web-tr-dark.svg" width="415" alt="iamyigit.com: Web sitem: fizyoterapi için literatür arama, test rehberi ve yürüyüş laboratuvarı, bir de küçük oyunlar."></picture></a>
 </p>
 
 ## Birlikte nasıl çalışır
