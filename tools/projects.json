@@ -160,25 +160,6 @@
     "tr_link": "#turkce"
   },
   {
-    "repo": "instagram-kopru",
-    "title": "Instagram Köprüsü",
-    "group": "ai",
-    "icon": "bridge",
-    "desc": {
-      "en": "Lets your AI assistant use your own Instagram: read, download, and send or publish only with your approval.",
-      "tr": "Yapay zekâ asistanının kendi Instagram hesabını kullanmasını sağlar: okur, indirir, yalnız onayınla gönderir."
-    },
-    "works": {
-      "en": "Windows · Claude Code, Codex, other MCP clients",
-      "tr": "Windows · Claude Code, Codex ve diğer MCP istemcileri"
-    },
-    "install": {
-      "en": "Download the zip from [Releases](https://github.com/yigityildiz0/instagram-kopru/releases/latest), then follow [the guide](https://github.com/yigityildiz0/instagram-kopru#readme)",
-      "tr": "Zip dosyasını [Releases](https://github.com/yigityildiz0/instagram-kopru/releases/latest) sayfasından indir, [kılavuzu](https://github.com/yigityildiz0/instagram-kopru#readme) izle"
-    },
-    "star": [575, 175]
-  },
-  {
     "repo": "x-kopru",
     "title": "X Köprüsü",
     "group": "ai",
@@ -196,25 +177,6 @@
       "tr": "Zip dosyasını [Releases](https://github.com/yigityildiz0/x-kopru/releases/latest) sayfasından indir, [kılavuzu](https://github.com/yigityildiz0/x-kopru#readme) izle"
     },
     "star": [575, 220]
-  },
-  {
-    "repo": "instagram-paneli",
-    "title": "Instagram Paneli",
-    "group": "other",
-    "icon": "panel",
-    "desc": {
-      "en": "Free Chrome side panel for Instagram: downloads, follower checks, analytics and a post planner.",
-      "tr": "Instagram için ücretsiz Chrome yan paneli: indirme, takip denetimi, analiz ve paylaşım takvimi."
-    },
-    "works": {
-      "en": "Chrome, Edge",
-      "tr": "Chrome, Edge"
-    },
-    "install": {
-      "en": "Download the zip from [Releases](https://github.com/yigityildiz0/instagram-paneli/releases/latest), then follow [the guide](https://github.com/yigityildiz0/instagram-paneli#readme)",
-      "tr": "Zip dosyasını [Releases](https://github.com/yigityildiz0/instagram-paneli/releases/latest) sayfasından indir, [kılavuzu](https://github.com/yigityildiz0/instagram-paneli#readme) izle"
-    },
-    "star": [845, 310]
   },
   {
     "url": "https://iamyigit.com",

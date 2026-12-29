@@ -9,16 +9,6 @@
     "version": "v0.16.1",
     "pushed": "2026-12-28"
   },
-  "instagram-kopru": {
-    "language": "Rust",
-    "version": "v0.5.2",
-    "pushed": "2026-12-28"
-  },
-  "instagram-paneli": {
-    "language": "JavaScript",
-    "version": "v1.0.0",
-    "pushed": "2026-12-28"
-  },
   "kadran": {
     "language": "Rust",
     "version": "v0.3.1",
