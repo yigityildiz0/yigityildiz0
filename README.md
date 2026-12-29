@@ -42,10 +42,16 @@ Every project works on its own. In Obsidian, Mindscape draws the events of Agent
 
 ```mermaid
 flowchart LR
-  O -->|"routes work to"| M["Claude · Codex · Antigravity"]
+  O["Orkestra"] -->|"routes work to"| M["Claude · Codex · Antigravity"]
   T["Türkçe Usta"] -.->|"works in any agent"| M
   M -.->|"read and write notes"| A["Agent Pulse"]
   A -->|"live pulses"| S["Mindscape"]
+  classDef yz fill:#FF6A2B,stroke:#FF6A2B,color:#1B120E
+  classDef obs fill:#38C6B4,stroke:#38C6B4,color:#0E1B19
+  classDef gun fill:#B9A4FF,stroke:#B9A4FF,color:#161226
+  class O,M yz
+  class A,S obs
+  class T gun
 ```
 
 ## Install
@@ -124,10 +130,16 @@ Her proje tek başına çalışır. Obsidian tarafında Mindscape, Agent Pulse'�
 
 ```mermaid
 flowchart LR
-  O -->|"işi dağıtır"| M["Claude · Codex · Antigravity"]
+  O["Orkestra"] -->|"işi dağıtır"| M["Claude · Codex · Antigravity"]
   T["Türkçe Usta"] -.->|"her ajanda çalışır"| M
   M -.->|"notları okur ve yazar"| A["Agent Pulse"]
   A -->|"canlı atımlar"| S["Mindscape"]
+  classDef yz fill:#FF6A2B,stroke:#FF6A2B,color:#1B120E
+  classDef obs fill:#38C6B4,stroke:#38C6B4,color:#0E1B19
+  classDef gun fill:#B9A4FF,stroke:#B9A4FF,color:#161226
+  class O,M yz
+  class A,S obs
+  class T gun
 ```
 
 ## Kurulum

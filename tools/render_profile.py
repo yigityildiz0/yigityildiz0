@@ -353,10 +353,16 @@ def card(p, lang, theme, facts):
 
 DIAGRAM = '''```mermaid
 flowchart LR
-  O -->|"{routes}"| M["Claude · Codex · Antigravity"]
+  O["Orkestra"] -->|"{routes}"| M["Claude · Codex · Antigravity"]
   T["Türkçe Usta"] -.->|"{any}"| M
   M -.->|"{notes}"| A["Agent Pulse"]
   A -->|"{pulses}"| S["Mindscape"]
+  classDef yz fill:#FF6A2B,stroke:#FF6A2B,color:#1B120E
+  classDef obs fill:#38C6B4,stroke:#38C6B4,color:#0E1B19
+  classDef gun fill:#B9A4FF,stroke:#B9A4FF,color:#161226
+  class O,M yz
+  class A,S obs
+  class T gun
 ```'''
 
 TEXT = {
