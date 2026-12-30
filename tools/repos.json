@@ -12,12 +12,12 @@
   "obsidian-agent-pulse": {
     "language": "TypeScript",
     "version": "1.4.0",
-    "pushed": "2026-12-28"
+    "pushed": "2026-12-29"
   },
   "obsidian-mindscape": {
     "language": "TypeScript",
-    "version": "1.7.2",
-    "pushed": "2026-12-28"
+    "version": "1.7.3",
+    "pushed": "2026-12-30"
   },
   "orkestra": {
     "language": "Python",
